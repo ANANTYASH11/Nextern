@@ -1,0 +1,250 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 500" fill="none" role="img" aria-label="Student and senior inspecting an offer letter through a large magnifying glass in flat illustration style">
+  <defs>
+    <!-- Soft Diffuse Shadows -->
+    <filter id="soft-card-shadow" x="-15%" y="-15%" width="130%" height="135%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#12183A" flood-opacity="0.10" />
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#6E64C8" flood-opacity="0.08" />
+    </filter>
+    <filter id="lens-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#6E64C8" flood-opacity="0.32" />
+    </filter>
+    
+    <!-- Lavender Blob Gradients -->
+    <linearGradient id="blob-grad-main" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E4E1FA" />
+      <stop offset="100%" stop-color="#D9D5F7" />
+    </linearGradient>
+    <linearGradient id="blob-grad-sub" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ECEAFB" />
+      <stop offset="100%" stop-color="#D9D5F7" stop-opacity="0.75" />
+    </linearGradient>
+
+    <!-- Translucent Glass Lens -->
+    <linearGradient id="glass-lens" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.65" />
+      <stop offset="45%" stop-color="#ECEAFB" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#6E64C8" stop-opacity="0.15" />
+    </linearGradient>
+  </defs>
+
+  <!-- 1. BACKGROUND ORGANIC LAVENDER BLOBS & FLOATING CIRCLES -->
+  <g class="bg-decor-blobs">
+    <!-- Big Organic Lavender Blob (matching reference fluid shape) -->
+    <path d="M 120,230 C 90,100 200,35 360,30 C 510,25 620,95 640,240 C 660,370 550,480 390,485 C 240,490 140,400 115,325 C 100,290 130,260 120,230 Z" fill="url(#blob-grad-main)" />
+    <!-- Secondary Organic Blob Layer -->
+    <path d="M 230,270 C 200,165 280,95 420,100 C 540,105 610,175 595,280 C 580,380 490,455 375,445 C 275,430 240,355 230,270 Z" fill="url(#blob-grad-sub)" />
+
+    <!-- Soft Floating Lavender Circles -->
+    <circle cx="70" cy="190" r="14" fill="#D9D5F7" opacity="0.6" />
+    <circle cx="110" cy="140" r="8" fill="#9B97EA" opacity="0.4" />
+    <circle cx="610" cy="95" r="16" fill="#E4E1FA" />
+    <circle cx="645" cy="160" r="7" fill="#9B97EA" opacity="0.5" />
+    <circle cx="630" cy="420" r="11" fill="#D9D5F7" opacity="0.7" />
+    <circle cx="140" cy="430" r="9" fill="#6E64C8" opacity="0.3" />
+
+    <!-- Decorative Ring-Plus-Dot Accents -->
+    <g transform="translate(75, 330)">
+      <circle cx="12" cy="12" r="10" stroke="#6E64C8" stroke-width="2" fill="none" opacity="0.3" />
+      <circle cx="12" cy="12" r="3" fill="#6E64C8" opacity="0.45" />
+    </g>
+    <g transform="translate(605, 310)">
+      <circle cx="12" cy="12" r="12" stroke="#6E64C8" stroke-width="2" fill="none" opacity="0.3" />
+      <circle cx="12" cy="12" r="3.5" fill="#6E64C8" opacity="0.45" />
+    </g>
+  </g>
+
+  <!-- 2. MAIN CHARACTERS (Flat Art Bust/Torso Figures matching reference mood) -->
+  <g class="characters-group">
+
+    <!-- CHARACTER 1: MAN ON THE LEFT (Navy suit, white collar, purple tie, holding magnifier) -->
+    <g id="char-man">
+      <!-- Dark Navy Suit Torso -->
+      <path d="M 180,500 L 185,320 C 185,285 225,270 280,270 C 335,270 375,285 380,320 L 385,500 Z" fill="#181D3B" />
+      
+      <!-- Suit Center Opening showing White Shirt & Purple Tie -->
+      <path d="M 265,270 L 282,390 L 300,270 Z" fill="#FFFFFF" />
+      <!-- Purple Tie -->
+      <path d="M 276,295 L 288,295 L 293,395 L 282,415 L 271,395 Z" fill="#6E64C8" />
+      <path d="M 275,285 L 289,285 L 286,298 L 278,298 Z" fill="#584EAA" />
+      
+      <!-- Crisp White Collar Flaps -->
+      <path d="M 260,270 L 280,305 L 282,270 Z" fill="#FFFFFF" stroke="#E4E0F6" stroke-width="1.5" />
+      <path d="M 305,270 L 284,305 L 282,270 Z" fill="#FFFFFF" stroke="#E4E0F6" stroke-width="1.5" />
+      
+      <!-- Suit Left Arm (reaches forward holding document) -->
+      <path d="M 185,325 C 165,365 180,430 230,450 L 250,410 C 220,395 210,360 215,325 Z" fill="#181D3B" />
+      <!-- White cuff -->
+      <path d="M 230,440 L 246,408 L 252,413 L 236,445 Z" fill="#FFFFFF" />
+      <!-- Hand holding document (Warm peach skin) -->
+      <path d="M 235,443 C 230,455 250,475 265,470 C 275,465 270,445 255,435 Z" fill="#F0A880" />
+      <circle cx="253" cy="455" r="4.5" fill="#E29468" />
+      <circle cx="261" cy="462" r="4.5" fill="#E29468" />
+
+      <!-- Suit Right Arm (bent, holding magnifying glass handle) -->
+      <path d="M 375,325 C 410,355 405,410 365,435 L 345,400 C 370,380 370,350 350,325 Z" fill="#121630" />
+      <!-- White cuff with 2 button dots -->
+      <path d="M 345,400 L 365,435 L 371,430 L 351,395 Z" fill="#FFFFFF" />
+      <circle cx="357" cy="412" r="1.8" fill="#181D3B" />
+      <circle cx="361" cy="418" r="1.8" fill="#181D3B" />
+      <!-- Right Hand gripping magnifier handle -->
+      <circle cx="350" cy="415" r="13" fill="#F0A880" />
+      <circle cx="343" cy="420" r="4.5" fill="#E29468" />
+      <circle cx="348" cy="427" r="4.5" fill="#E29468" />
+
+      <!-- Neck -->
+      <path d="M 270,240 L 295,240 L 295,275 L 270,275 Z" fill="#F0A880" />
+      <!-- Head & Jawline -->
+      <path d="M 250,175 C 250,125 315,125 315,175 C 315,220 298,245 284,245 C 270,245 250,220 250,175 Z" fill="#F0A880" />
+      
+      <!-- Cheek highlight (soft warm glow) -->
+      <ellipse cx="264" cy="202" rx="7" ry="4" fill="#FAD1BB" />
+
+      <!-- Hair: Deep Navy with stylish front wave/curl -->
+      <path d="M 245,170 C 240,132 264,112 292,112 C 324,112 330,140 324,158 C 315,140 297,135 282,142 C 268,148 260,162 245,170 Z" fill="#12183A" />
+      <path d="M 280,112 C 304,107 318,122 314,140 C 300,126 286,128 280,112 Z" fill="#181D3B" />
+      
+      <!-- Ear -->
+      <circle cx="249" cy="188" r="7" fill="#E29468" />
+      <circle cx="250" cy="188" r="3" fill="#D18356" />
+
+      <!-- Facial Features: Friendly eyes and smile -->
+      <!-- Eyebrows -->
+      <path d="M 268,168 C 274,164 280,166 284,170" stroke="#12183A" stroke-width="2.2" stroke-linecap="round" fill="none" />
+      <!-- Eye looking happily down at document -->
+      <ellipse cx="277" cy="177" rx="3" ry="3.5" fill="#12183A" />
+      <circle cx="276" cy="175" r="1" fill="#FFFFFF" />
+      <!-- Nose curve -->
+      <path d="M 286,180 C 291,186 287,192 281,192" stroke="#D18356" stroke-width="1.8" stroke-linecap="round" fill="none" />
+      <!-- Big friendly white smile with navy outline -->
+      <path d="M 273,203 C 278,214 292,214 298,203 Z" fill="#FFFFFF" stroke="#12183A" stroke-width="1.8" stroke-linejoin="round" />
+    </g>
+
+
+    <!-- CHARACTER 2: WOMAN ON THE RIGHT (Purple blazer, white glasses, earrings, holding document) -->
+    <g id="char-woman">
+      <!-- Dark wavy hair behind shoulders -->
+      <path d="M 400,200 C 375,135 470,120 505,160 C 540,200 550,285 535,365 C 505,385 470,375 448,345 Z" fill="#12183A" />
+
+      <!-- Purple Blazer Torso (#6E64C8) -->
+      <path d="M 395,500 L 400,330 C 400,295 440,280 495,280 C 550,280 588,295 592,330 L 596,500 Z" fill="#6E64C8" />
+      
+      <!-- White Shirt Placket with 2 White Buttons -->
+      <path d="M 475,280 L 493,400 L 512,280 Z" fill="#FFFFFF" />
+      <circle cx="493" cy="330" r="2.8" fill="#181D3B" />
+      <circle cx="493" cy="360" r="2.8" fill="#181D3B" />
+      
+      <!-- Crisp White Collar -->
+      <path d="M 470,280 C 480,300 492,300 494,280 Z" fill="#FFFFFF" stroke="#E4E0F6" stroke-width="1.5" />
+      <path d="M 518,280 C 508,300 496,300 494,280 Z" fill="#FFFFFF" stroke="#E4E0F6" stroke-width="1.5" />
+
+      <!-- Left Blazer Arm (holding right side of document) -->
+      <path d="M 410,335 C 388,370 398,430 445,450 L 460,412 C 430,398 424,365 438,335 Z" fill="#5D53B7" />
+      <!-- White cuff -->
+      <path d="M 445,445 L 460,412 L 465,415 L 450,448 Z" fill="#FFFFFF" />
+      <!-- Left Hand (Warm Brown Skin) holding document -->
+      <path d="M 445,442 C 440,455 460,475 474,468 C 482,462 476,445 464,435 Z" fill="#B85D36" />
+      <circle cx="462" cy="455" r="4" fill="#A34F2B" />
+      <circle cx="470" cy="462" r="4" fill="#A34F2B" />
+
+      <!-- Right Blazer Arm -->
+      <path d="M 575,335 C 602,365 598,425 558,450 L 540,418 C 562,398 568,365 550,335 Z" fill="#584EAA" />
+      <!-- White cuff with button dot -->
+      <path d="M 540,418 L 558,450 L 563,445 L 545,414 Z" fill="#FFFFFF" />
+      <circle cx="551" cy="432" r="1.8" fill="#FFFFFF" />
+      <!-- Right Hand -->
+      <circle cx="545" cy="425" r="11" fill="#B85D36" />
+
+      <!-- Neck (Warm brown skin) -->
+      <path d="M 480,245 L 506,245 L 506,285 L 480,285 Z" fill="#B85D36" />
+      <!-- Head -->
+      <path d="M 462,185 C 462,138 526,138 526,185 C 526,225 508,250 494,250 C 480,250 462,225 462,185 Z" fill="#B85D36" />
+
+      <!-- Front Wavy Hair Strands -->
+      <path d="M 458,180 C 454,140 480,122 504,127 C 526,131 535,155 530,185 C 522,162 508,158 494,162 C 480,166 472,175 458,180 Z" fill="#12183A" />
+      <path d="M 453,190 C 448,220 444,250 458,280 C 462,248 465,220 462,195 Z" fill="#12183A" />
+      
+      <!-- White Round Earring -->
+      <circle cx="528" cy="205" r="5.5" stroke="#FFFFFF" stroke-width="2.2" fill="none" />
+      
+      <!-- Round White Glasses (Signature feature from reference) -->
+      <!-- Left Glass Circle -->
+      <circle cx="476" cy="190" r="12" stroke="#FFFFFF" stroke-width="2.8" fill="#FFFFFF" fill-opacity="0.15" />
+      <!-- Right Glass Circle -->
+      <circle cx="505" cy="190" r="12" stroke="#FFFFFF" stroke-width="2.8" fill="#FFFFFF" fill-opacity="0.15" />
+      <!-- Glasses Bridge -->
+      <path d="M 488,188 C 491,185 494,185 497,188" stroke="#FFFFFF" stroke-width="2.5" fill="none" />
+      <!-- Glasses Left Temple -->
+      <line x1="464" y1="190" x2="456" y2="190" stroke="#FFFFFF" stroke-width="2.2" />
+      <!-- Glasses Right Temple -->
+      <line x1="517" y1="190" x2="525" y2="190" stroke="#FFFFFF" stroke-width="2.2" />
+
+      <!-- Friendly Eyes behind glasses -->
+      <ellipse cx="476" cy="190" rx="3" ry="3.5" fill="#12183A" />
+      <circle cx="475" cy="188" r="1" fill="#FFFFFF" />
+      <ellipse cx="505" cy="190" rx="3" ry="3.5" fill="#12183A" />
+      <circle cx="504" cy="188" r="1" fill="#FFFFFF" />
+
+      <!-- Nose -->
+      <path d="M 491,194 C 495,200 491,204 487,204" stroke="#A34F2B" stroke-width="1.8" stroke-linecap="round" fill="none" />
+
+      <!-- Friendly White Smile -->
+      <path d="M 478,214 C 484,223 498,223 504,214 Z" fill="#FFFFFF" stroke="#12183A" stroke-width="1.6" stroke-linejoin="round" />
+    </g>
+
+
+    <!-- 3. THE INSPECTED OFFER LETTER CLIPBOARD (Held securely between them) -->
+    <g id="offer-document" transform="translate(340, 275) rotate(-4)">
+      <!-- Main Document Card (Rounded rectangle with soft shadow) -->
+      <rect x="0" y="0" width="165" height="195" rx="12" fill="#FFFFFF" stroke="#E4E0F6" stroke-width="2.2" filter="url(#soft-card-shadow)" />
+      
+      <!-- Top Header Strip on Sheet -->
+      <rect x="16" y="18" width="44" height="7" rx="3.5" fill="#6E64C8" />
+      <rect x="68" y="20" width="55" height="4.5" rx="2.2" fill="#D9D5F7" />
+      
+      <!-- Simulated Offer Letter Content Lines -->
+      <rect x="16" y="38" width="132" height="4.5" rx="2.2" fill="#ECEAFB" />
+      <rect x="16" y="50" width="120" height="4.5" rx="2.2" fill="#ECEAFB" />
+      <rect x="16" y="62" width="128" height="4.5" rx="2.2" fill="#ECEAFB" />
+      <rect x="16" y="74" width="105" height="4.5" rx="2.2" fill="#ECEAFB" />
+      
+      <!-- Second Paragraph -->
+      <rect x="16" y="96" width="126" height="4.5" rx="2.2" fill="#ECEAFB" />
+      <rect x="16" y="108" width="115" height="4.5" rx="2.2" fill="#ECEAFB" />
+      <rect x="16" y="120" width="85" height="4.5" rx="2.2" fill="#ECEAFB" />
+
+      <!-- Official Verification Seal Placeholder -->
+      <circle cx="132" cy="162" r="15" fill="#F8F7FD" stroke="#6E64C8" stroke-width="1.6" stroke-dasharray="3 2" />
+      <path d="M 127,162 L 131,166 L 138,158" stroke="#6E64C8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+
+    <!-- 4. THE PROMINENT PURPLE MAGNIFYING GLASS (Over the document) -->
+    <g id="magnifier" filter="url(#lens-shadow)">
+      <!-- Handle (Deep Navy + Purple) -->
+      <line x1="380" y1="330" x2="425" y2="385" stroke="#12183A" stroke-width="13" stroke-linecap="round" />
+      <line x1="385" y1="336" x2="418" y2="376" stroke="#6E64C8" stroke-width="7.5" stroke-linecap="round" />
+      <circle cx="425" cy="385" r="6.5" fill="#6E64C8" />
+
+      <!-- Magnifier Glass Rim (Bold Purple #6E64C8) -->
+      <circle cx="345" cy="285" r="58" stroke="#6E64C8" stroke-width="11" fill="url(#glass-lens)" />
+      <!-- Inner Rim Accent -->
+      <circle cx="345" cy="285" r="52" stroke="#D9D5F7" stroke-width="1.8" fill="none" opacity="0.8" />
+
+      <!-- Glass Specular Reflection Arc -->
+      <path d="M 310,250 C 328,238 368,238 386,258 C 375,250 338,248 318,258 Z" fill="#FFFFFF" opacity="0.75" />
+
+      <!-- RED "ASKS FOR FEE" ALERT FLAG REVEALED UNDER THE LENS -->
+      <g transform="translate(300, 262)">
+        <!-- Highlighted Box -->
+        <rect x="0" y="0" width="94" height="28" rx="7" fill="#FEE2E2" stroke="#EF4444" stroke-width="1.6" />
+        <!-- Red Warning Circle -->
+        <circle cx="14" cy="14" r="7" fill="#EF4444" />
+        <text x="11.5" y="19" fill="#FFFFFF" font-family="'Montserrat', sans-serif" font-size="11" font-weight="800">!</text>
+        <!-- Text -->
+        <text x="26" y="12" fill="#991B1B" font-family="'Montserrat', sans-serif" font-size="7.5" font-weight="800" letter-spacing="0.04em">RED FLAG</text>
+        <text x="26" y="22" fill="#DC2626" font-family="'Montserrat', sans-serif" font-size="8" font-weight="700">Asks for ₹2,500 fee</text>
+      </g>
+    </g>
+
+  </g>
+</svg>

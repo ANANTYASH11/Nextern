@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 380" fill="none" role="img" aria-label="Worried student reading fake offer letter alongside a phone showing a Telegram recruiter scam message">
+  <defs>
+    <filter id="pain-shadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#12183A" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <!-- Background Soft Lavender Blobs -->
+  <path d="M 60,180 C 40,90 120,40 220,35 C 330,30 450,70 480,160 C 510,250 440,340 340,355 C 220,370 80,310 60,230 Z" fill="#E4E1FA" />
+  <circle cx="480" cy="80" r="10" fill="#D9D5F7" />
+  <circle cx="60" cy="300" r="8" fill="#6E64C8" opacity="0.3" />
+
+  <!-- Worried Student (Left) -->
+  <g transform="translate(40, 60)">
+    <!-- Shadow under desk/student -->
+    <ellipse cx="140" cy="285" rx="90" ry="12" fill="#12183A" opacity="0.07" />
+    
+    <!-- Desk surface -->
+    <rect x="30" y="210" width="200" height="12" rx="6" fill="#FFFFFF" stroke="#D9D5F7" stroke-width="2" />
+    <!-- Desk legs -->
+    <rect x="45" y="222" width="8" height="60" rx="4" fill="#D9D5F7" />
+    <rect x="205" y="222" width="8" height="60" rx="4" fill="#D9D5F7" />
+
+    <!-- Open Laptop on Desk -->
+    <polygon points="85,210 145,210 155,185 75,185" fill="#12183A" />
+    <rect x="78" y="130" width="74" height="55" rx="4" fill="#12183A" />
+    <rect x="82" y="134" width="66" height="47" rx="2" fill="#FFFFFF" />
+    <!-- Red alert flag on laptop screen -->
+    <rect x="88" y="142" width="54" height="12" rx="3" fill="#FEE2E2" />
+    <text x="91" y="151" fill="#DC2626" font-family="'Montserrat', sans-serif" font-size="6.5" font-weight="700">⚠ DEPOSIT DUE</text>
+    <rect x="88" y="158" width="50" height="3" rx="1.5" fill="#ECEAFB" />
+    <rect x="88" y="164" width="38" height="3" rx="1.5" fill="#ECEAFB" />
+
+    <!-- Worried Student Body -->
+    <!-- Torso (Navy Blue Shirt) -->
+    <path d="M 155,180 C 150,150 190,140 210,150 C 225,160 220,205 210,230 L 165,230 Z" fill="#12183A" />
+    <!-- Right Arm leaning on desk, hand supporting chin -->
+    <path d="M 160,185 C 145,200 135,210 148,220 L 165,220 Z" fill="#182046" />
+    <circle cx="150" cy="205" r="7" fill="#F5B895" />
+
+    <!-- Neck & Head tilted with worried expression -->
+    <rect x="180" y="130" width="12" height="15" fill="#F5B895" />
+    <ellipse cx="186" cy="115" rx="16" ry="19" fill="#F5B895" />
+    <!-- Hair (Purple/Navy wavy hair) -->
+    <path d="M 172,112 C 170,95 185,90 200,92 C 208,98 206,108 204,115 C 196,108 188,106 180,108 Z" fill="#6E64C8" />
+    <!-- Furrowed brows and concerned eyes -->
+    <path d="M 176,110 L 182,113 M 186,113 L 192,110" stroke="#12183A" stroke-width="1.6" stroke-linecap="round" />
+    <ellipse cx="179" cy="116" rx="1.8" ry="2" fill="#12183A" />
+    <ellipse cx="189" cy="116" rx="1.8" ry="2" fill="#12183A" />
+    <!-- Worried wavy mouth -->
+    <path d="M 180,125 Q 185,123 189,126" stroke="#12183A" stroke-width="1.8" stroke-linecap="round" fill="none" />
+
+    <!-- Floating Sweat / Worry Marks -->
+    <path d="M 205,100 Q 212,105 210,110 Q 207,112 205,110 Z" fill="#9B97EA" />
+  </g>
+
+  <!-- Large Phone displaying Telegram scam message (Right) -->
+  <g transform="translate(290, 45)" filter="url(#pain-shadow)">
+    <!-- Smartphone Frame -->
+    <rect x="0" y="0" width="205" height="295" rx="28" fill="#12183A" />
+    <rect x="6" y="6" width="193" height="283" rx="22" fill="#FFFFFF" />
+    <!-- Speaker & Camera Notch -->
+    <rect x="75" y="12" width="55" height="6" rx="3" fill="#E4E0F6" />
+
+    <!-- Chat Header Bar (Telegram style, Lavender/Navy) -->
+    <rect x="6" y="24" width="193" height="42" fill="#F8F7FD" />
+    <circle cx="28" cy="45" r="14" fill="#6E64C8" />
+    <text x="23" y="50" fill="#FFFFFF" font-family="'Montserrat', sans-serif" font-size="12" font-weight="700">T</text>
+    <text x="50" y="42" fill="#12183A" font-family="'Montserrat', sans-serif" font-size="10.5" font-weight="700">HR Recruiter Team</text>
+    <text x="50" y="53" fill="#DC2626" font-family="'Montserrat', sans-serif" font-size="8" font-weight="600">Unverified • Telegram</text>
+
+    <!-- Chat Bubble 1 (Incoming recruiter trap message) -->
+    <rect x="18" y="78" width="168" height="64" rx="12" fill="#FEE2E2" stroke="#FECACA" stroke-width="1.2" />
+    <text x="28" y="94" fill="#991B1B" font-family="'Montserrat', sans-serif" font-size="9" font-weight="700">Congratulations!</text>
+    <text x="28" y="108" fill="#B91C1C" font-family="'Montserrat', sans-serif" font-size="8.5">"You are selected for Data Entry.</text>
+    <text x="28" y="120" fill="#B91C1C" font-family="'Montserrat', sans-serif" font-size="8.5">Pay ₹2,500 security deposit</text>
+    <text x="28" y="132" fill="#B91C1C" font-family="'Montserrat', sans-serif" font-size="8.5">before offer letter release."</text>
+
+    <!-- Red Danger Flag Overlay -->
+    <g transform="translate(30, 155)">
+      <rect x="0" y="0" width="145" height="34" rx="8" fill="#EF4444" />
+      <circle cx="16" cy="17" r="8" fill="#FFFFFF" />
+      <text x="13.5" y="21" fill="#EF4444" font-family="'Montserrat', sans-serif" font-size="11" font-weight="900">✕</text>
+      <text x="32" y="16" fill="#FFFFFF" font-family="'Montserrat', sans-serif" font-size="9.5" font-weight="800">NEXTERN BLOCKED</text>
+      <text x="32" y="26" fill="#FEE2E2" font-family="'Montserrat', sans-serif" font-size="8" font-weight="600">Reported by 48 students</text>
+    </g>
+
+    <!-- Fake Domain Pill -->
+    <rect x="18" y="200" width="168" height="30" rx="8" fill="#F8F7FD" stroke="#E4E0F6" />
+    <circle cx="32" cy="215" r="5" fill="#EF4444" />
+    <text x="44" y="219" fill="#12183A" font-family="'Montserrat', sans-serif" font-size="8.5" font-weight="600">Domain Age: 3 days old</text>
+
+    <!-- Bottom Shield Badge -->
+    <rect x="35" y="244" width="135" height="24" rx="12" fill="#E4E1FA" />
+    <text x="48" y="260" fill="#6E64C8" font-family="'Montserrat', sans-serif" font-size="8.5" font-weight="700">Zero Fee Guarantee</text>
+  </g>
+</svg>

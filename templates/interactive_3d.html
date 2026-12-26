@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nextern | Make your next move count</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;color:#fff;font-family:'Montserrat',system-ui,-apple-system,sans-serif}
+body{
+  background:radial-gradient(65% 75% at 66% 48%,#2a1f5d 0%,#130d2d 52%,#07050f 100%);
+  position:relative;
+  user-select:none;
+}
+canvas#webgl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:1;cursor:grab}
+canvas#webgl:active{cursor:grabbing}
+
+/* Top Navigation Bar */
+.top-nav{
+  position:fixed;top:22px;left:max(5vw,22px);right:max(4vw,22px);
+  display:flex;justify-content:space-between;align-items:center;
+  z-index:20;pointer-events:none;
+}
+.top-nav a{pointer-events:auto}
+.brand-link{
+  display:flex;align-items:center;gap:10px;text-decoration:none;
+  color:#fff;font-weight:900;letter-spacing:-0.03em;font-size:22px;
+}
+.brand-dot{width:10px;height:10px;border-radius:50%;background:#b69cff;box-shadow:0 0 12px #b69cff}
+.nav-back{
+  display:inline-flex;align-items:center;gap:8px;padding:9px 20px;
+  border-radius:999px;background:rgba(255,255,255,0.08);
+  border:1px solid rgba(182,156,255,0.35);color:#e6e0ff;
+  font-size:13px;font-weight:700;text-decoration:none;
+  backdrop-filter:blur(10px);transition:.2s cubic-bezier(.2,1,.3,1);
+}
+.nav-back:hover{
+  background:rgba(182,156,255,0.25);transform:translateX(-2px);color:#fff;
+  border-color:rgba(182,156,255,0.6);
+}
+
+/* Main Left UI Card */
+.ui{
+  position:fixed;left:max(4.5vw,24px);top:50%;transform:translateY(-50%);
+  z-index:15;max-width:min(40vw,490px);pointer-events:auto;
+}
+.dual-badge{
+  display:inline-flex;align-items:center;gap:8px;padding:5px 14px;
+  border-radius:999px;background:rgba(110,100,200,0.25);
+  border:1px solid rgba(182,156,255,0.4);font-family:'JetBrains Mono',monospace;
+  font-size:11px;font-weight:700;letter-spacing:0.14em;color:#cfc5ff;margin-bottom:14px;
+  text-transform:uppercase;backdrop-filter:blur(6px);
+}
+.dual-badge .dot{width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 8px #10b981}
+
+h1{font-size:clamp(30px,3.5vw,52px);line-height:1.05;font-weight:900;letter-spacing:-0.02em}
+h1 span{display:block;color:#b69cff}
+p{
+  margin:16px 0 22px;color:#cfcaea;line-height:1.65;
+  max-width:42ch;font-size:15px;font-weight:400;
+}
+.concept-tagline{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:22px;
+  font-size:13px;font-weight:600;color:#e3dcff;
+}
+.concept-pill{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 12px;
+  border-radius:8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);
+  font-size:12px;
+}
+.concept-pill.detective{border-color:rgba(182,156,255,0.4);background:rgba(110,100,200,0.18);color:#dcd4ff}
+.concept-pill.corporate{border-color:rgba(16,185,129,0.4);background:rgba(16,185,129,0.15);color:#a7f3d0}
+
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.b{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 24px;border-radius:999px;font-weight:700;
+  text-decoration:none;font-size:13.5px;transition:transform .2s cubic-bezier(.2,1,.3,1),box-shadow .2s;
+  cursor:pointer;
+}
+.b:hover{transform:translateY(-2px)}
+.p{background:#6e64c8;color:#fff;box-shadow:0 10px 30px rgba(110,100,200,0.45);border:none}
+.p:hover{box-shadow:0 14px 34px rgba(110,100,200,0.65);background:#796fda}
+.g{border:1.5px solid #6e64c8;color:#e6e0ff;background:transparent}
+.g:hover{background:rgba(110,100,200,0.15);border-color:#b69cff;color:#fff}
+.scan-btn{
+  background:linear-gradient(135deg,rgba(16,185,129,0.2),rgba(110,100,200,0.25));
+  border:1.5px solid rgba(16,185,129,0.5);color:#bbf7d0;
+}
+.scan-btn:hover{background:rgba(16,185,129,0.3);border-color:#10b981;color:#fff}
+
+/* Dual Identity Floating 3D HUD Callouts */
+.hud-card{
+  position:fixed;z-index:15;pointer-events:none;
+  padding:11px 15px;border-radius:14px;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:0 12px 30px rgba(0,0,0,0.45);
+  transition:transform 0.3s ease, opacity 0.3s ease;
+  max-width:225px;
+}
+.hud-detective{
+  left:max(37vw,470px);top:69%;
+  background:rgba(28,20,52,0.84);
+  border:1px solid rgba(182,156,255,0.45);
+}
+.hud-detective .hud-header{
+  display:flex;align-items:center;gap:6px;
+  color:#b69cff;font-family:'JetBrains Mono',monospace;
+  font-size:10.5px;font-weight:700;letter-spacing:0.08em;margin-bottom:4px;
+}
+.hud-detective .hud-title{font-size:12.5px;font-weight:800;color:#fff}
+.hud-detective .hud-desc{font-size:11px;color:#cfcaea;margin-top:3px;line-height:1.4}
+
+.hud-corporate{
+  right:max(2.5vw,20px);top:66%;
+  background:rgba(12,22,38,0.84);
+  border:1px solid rgba(16,185,129,0.5);
+}
+.hud-corporate .hud-header{
+  display:flex;align-items:center;gap:6px;
+  color:#6ee7b7;font-family:'JetBrains Mono',monospace;
+  font-size:10.5px;font-weight:700;letter-spacing:0.08em;margin-bottom:4px;
+}
+.hud-corporate .hud-title{font-size:12.5px;font-weight:800;color:#fff}
+.hud-corporate .hud-desc{font-size:11px;color:#d1fae5;margin-top:3px;line-height:1.4}
+
+/* Right Tag */
+.tag{position:fixed;right:max(2.5vw,22px);top:24%;transform:translateY(-50%);z-index:15;text-align:right;pointer-events:none}
+.tag small{display:block;letter-spacing:.22em;font-size:10.5px;color:#b9a8ff;margin-bottom:6px;font-weight:700}
+.tag b{display:block;font-size:clamp(20px,2.1vw,30px);line-height:1.15;font-weight:900}
+.tag b:nth-of-type(2){color:#6ee7b7}
+
+/* Bottom Hint & Credits */
+.hint{
+  position:fixed;bottom:calc(24px + env(safe-area-inset-bottom));left:0;right:0;
+  text-align:center;font-size:11px;color:#9d95d0;letter-spacing:.15em;
+  z-index:15;pointer-events:none;font-weight:700;text-transform:uppercase;
+}
+.cr{
+  position:fixed;right:16px;bottom:calc(6px + env(safe-area-inset-bottom));
+  font-size:9.5px;color:#6d6699;z-index:15;pointer-events:none;
+}
+
+@media(max-width:1180px){
+  .hud-detective,.hud-corporate{display:none}
+}
+@media(max-width:900px){
+  .tag,.cr{display:none}
+  .ui{
+    top:auto;bottom:34px;transform:none;
+    background:linear-gradient(transparent,#07050fe6 25%,#07050f 100%);
+    padding:44px 0 0;left:20px;right:20px;max-width:none;
+  }
+  p{display:none}
+  .concept-tagline{margin-bottom:14px}
+}
+</style>
+</head>
+<body>
+
+<header class="top-nav">
+  <a href="/" class="brand-link">
+    <span>nextern</span>
+    <span class="brand-dot"></span>
+  </a>
+  <a href="/" class="nav-back">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+    Back to Main Site
+  </a>
+</header>
+
+<div class="ui">
+  <div class="dual-badge">
+    <span class="dot"></span>
+    <span>DUAL-ENGINE VERIFICATION ENGINE</span>
+  </div>
+  <h1>KNOW IT'S REAL<span>BEFORE YOU APPLY.</span></h1>
+  <p>
+    Half cyber-detective uncovering fake agencies and hidden fees, half corporate professional who knows real workplace realities.
+  </p>
+
+  <div class="concept-tagline">
+    <div class="concept-pill detective">🔍 Detective: Scans Fraud</div>
+    <div class="concept-pill corporate">💼 Corporate: Thrives at Work</div>
+  </div>
+
+  <div class="actions">
+    <a class="b p" href="/#feed">Check a listing free</a>
+    <a class="b g" href="/scam-guide">See how it works</a>
+    <button type="button" class="b scan-btn" id="btn-trigger-scan" onclick="triggerDualScan()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+      <span>Trigger Dual Scan</span>
+    </button>
+  </div>
+</div>
+
+<!-- Floating 3D HUD Callouts -->
+<div class="hud-card hud-detective" id="hud-detective">
+  <div class="hud-header">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+    <span>DETECTIVE RADAR</span>
+  </div>
+  <div class="hud-title">Scanning Unverified Jobs</div>
+  <div class="hud-desc">Catches ₹0 stipend tricks, upfront training charges, and shell agencies.</div>
+</div>
+
+<div class="hud-card hud-corporate" id="hud-corporate">
+  <div class="hud-header">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+    <span>CORPORATE PRO</span>
+  </div>
+  <div class="hud-title">Verified Senior Realities</div>
+  <div class="hud-desc">Alumni-verified feedback on true stipends, mentorship, and career growth.</div>
+</div>
+
+<div class="tag">
+  <small>DUAL ASSURANCE</small>
+  <b>0% SCAMS</b>
+  <b>100% VERIFIED</b>
+</div>
+
+<div class="hint">MOVE MOUSE TO LOOK &middot; DRAG TO ROTATE &middot; CLICK TO TIP FEDORA &amp; RUN DUAL SCAN</div>
+<div class="cr">Head scan: Lee Perry-Smith, CC BY 3.0 &middot; Full-Body Solid 3D Model by Nextern</div>
+
+<canvas id="webgl"></canvas>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script>
+(function() {
+  const canvas = document.getElementById('webgl');
+  const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.06;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.localClippingEnabled = true;
+
+  const scene = new THREE.Scene();
+
+  const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 120);
+  camera.position.set(0, -1.2, 26.0);
+  camera.lookAt(0, -1.2, 0);
+
+  // -------------------------------------------------------------
+  // STUDIO SPLIT LIGHTING
+  // -------------------------------------------------------------
+  const hemiLight = new THREE.HemisphereLight(0xdcd4ff, 0x16102c, 0.78);
+  scene.add(hemiLight);
+
+  const detectiveLight = new THREE.DirectionalLight(0xc4b0ff, 1.40);
+  detectiveLight.position.set(-9, 7, 8);
+  detectiveLight.castShadow = true;
+  detectiveLight.shadow.mapSize.set(1024, 1024);
+  scene.add(detectiveLight);
+
+  const detectiveRim = new THREE.PointLight(0x8257e5, 2.2, 28);
+  detectiveRim.position.set(-7, 2, -5);
+  scene.add(detectiveRim);
+
+  const corporateLight = new THREE.DirectionalLight(0xfff1de, 1.35);
+  corporateLight.position.set(8, 7, 8);
+  corporateLight.castShadow = true;
+  scene.add(corporateLight);
+
+  const corporateRim = new THREE.PointLight(0x10b981, 1.8, 24);
+  corporateRim.position.set(6, 1, -4);
+  scene.add(corporateRim);
+
+  const frontFill = new THREE.DirectionalLight(0xeef2ff, 0.50);
+  frontFill.position.set(0, 2, 12);
+  scene.add(frontFill);
+
+  // -------------------------------------------------------------
+  // PROCEDURAL TEXTURES & SOLID MATERIALS
+  // -------------------------------------------------------------
+  function makeFabricTexture(baseHex, stripeHex, density, isTwill) {
+    const c = document.createElement('canvas');
+    c.width = 256; c.height = 256;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = baseHex;
+    ctx.fillRect(0, 0, 256, 256);
+    ctx.strokeStyle = stripeHex;
+    ctx.lineWidth = 1;
+    ctx.globalAlpha = 0.22;
+    for (let i = -256; i < 512; i += density) {
+      ctx.beginPath();
+      if (isTwill) { ctx.moveTo(i, 0); ctx.lineTo(i + 256, 256); }
+      else { ctx.moveTo(i, 0); ctx.lineTo(i, 256); ctx.moveTo(0, i); ctx.lineTo(256, i); }
+      ctx.stroke();
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(4, 4);
+    return tex;
+  }
+
+  function makeBumpNoise() {
+    const c = document.createElement('canvas');
+    c.width = 128; c.height = 128;
+    const ctx = c.getContext('2d');
+    const img = ctx.createImageData(128, 128);
+    for (let i = 0; i < img.data.length; i += 4) {
+      const v = 115 + Math.floor(Math.random() * 26);
+      img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
+      img.data[i + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(6, 6);
+    return tex;
+  }
+
+  const fabricBump = makeBumpNoise();
+  const trenchTex = makeFabricTexture('#261e42', '#3e306b', 6, true);
+  const blazerTex = makeFabricTexture('#122142', '#20386b', 8, false);
+  const shirtTex = makeFabricTexture('#f6f8fc', '#e2e8f0', 5, false);
+
+  const skinMat = new THREE.MeshStandardMaterial({
+    color: 0xc9937e,
+    roughness: 0.60,
+    metalness: 0.04,
+    bumpMap: fabricBump,
+    bumpScale: 0.008
+  });
+
+  // Clip LeePerrySmith bust cleanly at the lower neck so no bare shoulders poke out
+  const bustClipPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 1.45);
+  const headSkinMat = new THREE.MeshStandardMaterial({
+    color: 0xc9937e,
+    roughness: 0.60,
+    metalness: 0.04,
+    bumpMap: fabricBump,
+    bumpScale: 0.008,
+    clippingPlanes: [bustClipPlane],
+    clipShadows: true
+  });
+
+  const hairMat = new THREE.MeshStandardMaterial({
+    color: 0x1b1626,
+    roughness: 0.55,
+    metalness: 0.14
+  });
+
+  const trenchMat = new THREE.MeshStandardMaterial({
+    map: trenchTex,
+    bumpMap: fabricBump,
+    bumpScale: 0.025,
+    roughness: 0.76,
+    metalness: 0.08
+  });
+
+  const trenchDarkMat = new THREE.MeshStandardMaterial({
+    color: 0x161128,
+    roughness: 0.80,
+    metalness: 0.1
+  });
+
+  const blazerMat = new THREE.MeshStandardMaterial({
+    map: blazerTex,
+    bumpMap: fabricBump,
+    bumpScale: 0.02,
+    roughness: 0.60,
+    metalness: 0.14
+  });
+
+  const shirtMat = new THREE.MeshStandardMaterial({
+    map: shirtTex,
+    roughness: 0.45,
+    metalness: 0.04
+  });
+
+  const tieMat = new THREE.MeshStandardMaterial({
+    color: 0x6e64c8,
+    roughness: 0.30,
+    metalness: 0.35
+  });
+
+  const goldMat = new THREE.MeshStandardMaterial({
+    color: 0xf5c451,
+    roughness: 0.20,
+    metalness: 0.92
+  });
+
+  const chromeMat = new THREE.MeshStandardMaterial({
+    color: 0xe2e8f0,
+    roughness: 0.15,
+    metalness: 0.95
+  });
+
+  const leatherDarkMat = new THREE.MeshStandardMaterial({
+    color: 0x0e0f17,
+    roughness: 0.32,
+    metalness: 0.22
+  });
+
+  const trousersLeftMat = new THREE.MeshStandardMaterial({
+    color: 0x19142d,
+    bumpMap: fabricBump,
+    bumpScale: 0.02,
+    roughness: 0.72,
+    metalness: 0.08
+  });
+
+  const trousersRightMat = new THREE.MeshStandardMaterial({
+    color: 0x101c38,
+    bumpMap: fabricBump,
+    bumpScale: 0.02,
+    roughness: 0.64,
+    metalness: 0.12
+  });
+
+  // -------------------------------------------------------------
+  // SOLID CLOSED GEOMETRY HELPERS (Zero hollow shells!)
+  // -------------------------------------------------------------
+  // 1. Solid Closed Half-Coat / Blazer Volume with real wall thickness
+  function createSolidHalfCoat(side, yTop, yBot, wMax, dMax, thickness, flairBot, vOpenTop, mat) {
+    const segsY = 24;
+    const segsR = 20;
+    const positions = [];
+    const uvs = [];
+    const indices = [];
+
+    function getRadius(t, isInner) {
+      let wX, dZ;
+      if (t < 0.26) {
+        const st = t / 0.26;
+        const ease = Math.sin(st * Math.PI * 0.5);
+        wX = 0.85 + ease * (wMax - 0.85);
+        dZ = 0.72 + ease * (dMax - 0.72);
+      } else if (t < 0.58) {
+        const st = (t - 0.26) / 0.32;
+        wX = wMax - st * (wMax * 0.22);
+        dZ = dMax - st * (dMax * 0.14);
+      } else {
+        const st = (t - 0.58) / 0.42;
+        wX = (wMax * 0.78) + st * (wMax * 0.14 + flairBot);
+        dZ = (dMax * 0.86) + st * (dMax * 0.10 + flairBot * 0.45);
+      }
+      if (isInner) {
+        wX = Math.max(0.4, wX - thickness);
+        dZ = Math.max(0.35, dZ - thickness);
+      }
+      return { wX, dZ };
+    }
+
+    function getAngleBounds(t) {
+      const vOpen = t < 0.46 ? vOpenTop * (1 - t / 0.46) : 0.0;
+      if (side < 0) {
+        return { start: Math.PI / 2 + vOpen, end: 1.5 * Math.PI };
+      } else {
+        return { start: -Math.PI / 2, end: Math.PI / 2 - vOpen };
+      }
+    }
+
+    // Build closed cross-section loop at each height level:
+    // outer arc (0..segsR) + inner arc reversed (segsR+1..2*segsR+1)
+    const ringCount = (segsR + 1) * 2;
+    for (let iy = 0; iy <= segsY; iy++) {
+      const t = iy / segsY;
+      const y = yTop + (yBot - yTop) * t;
+      const outer = getRadius(t, false);
+      const inner = getRadius(t, true);
+      const ang = getAngleBounds(t);
+
+      // Outer surface vertices
+      for (let ir = 0; ir <= segsR; ir++) {
+        const u = ir / segsR;
+        const a = ang.start + u * (ang.end - ang.start);
+        positions.push(Math.cos(a) * outer.wX, y, Math.sin(a) * outer.dZ);
+        uvs.push(u, 1 - t);
+      }
+      // Inner surface vertices (reverse order to form a closed loop)
+      for (let ir = segsR; ir >= 0; ir--) {
+        const u = ir / segsR;
+        const a = ang.start + u * (ang.end - ang.start);
+        positions.push(Math.cos(a) * inner.wX, y, Math.sin(a) * inner.dZ);
+        uvs.push(u, 1 - t);
+      }
+    }
+
+    // Side walls connecting consecutive closed loops (outward-facing winding)
+    for (let iy = 0; iy < segsY; iy++) {
+      for (let ir = 0; ir < ringCount; ir++) {
+        const nextIr = (ir + 1) % ringCount;
+        const a = iy * ringCount + ir;
+        const b = a + ringCount;
+        const c = iy * ringCount + nextIr;
+        const d = c + ringCount;
+        indices.push(a, c, b);
+        indices.push(c, d, b);
+      }
+    }
+
+    // Top cap (iy = 0) & Bottom cap (iy = segsY) bridging outer to inner
+    for (let ir = 0; ir < segsR; ir++) {
+      // Top cap
+      const tA = ir;
+      const tB = ir + 1;
+      const tC = ringCount - 1 - ir;
+      const tD = ringCount - 2 - ir;
+      indices.push(tA, tB, tC);
+      indices.push(tB, tD, tC);
+
+      // Bottom cap
+      const base = segsY * ringCount;
+      const bA = base + ir;
+      const bB = base + ir + 1;
+      const bC = base + ringCount - 1 - ir;
+      const bD = base + ringCount - 2 - ir;
+      indices.push(bA, bC, bB);
+      indices.push(bB, bC, bD);
+    }
+
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+    geo.setIndex(indices);
+    geo.computeVertexNormals();
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    return mesh;
+  }
+
+  // 2. Continuous Solid Tapered Limb along a 3D Spline (zero ball-joint gaps!)
+  function createSolidLimb(points, radii, tubularSegs, radialSegs, mat) {
+    const curve = new THREE.CatmullRomCurve3(points);
+    const frames = curve.computeFrenetFrames(tubularSegs, false);
+    const positions = [];
+    const uvs = [];
+    const indices = [];
+
+    for (let i = 0; i <= tubularSegs; i++) {
+      const t = i / tubularSegs;
+      const pt = curve.getPointAt(t);
+      const N = frames.normals[i];
+      const B = frames.binormals[i];
+
+      // Interpolate radius smoothly along spline
+      const rIdx = t * (radii.length - 1);
+      const r0 = Math.floor(rIdx);
+      const r1 = Math.min(radii.length - 1, r0 + 1);
+      const rFrac = rIdx - r0;
+      const rad = radii[r0] * (1 - rFrac) + radii[r1] * rFrac;
+
+      for (let j = 0; j <= radialSegs; j++) {
+        const v = (j / radialSegs) * Math.PI * 2;
+        const sin = Math.sin(v);
+        const cos = -Math.cos(v);
+        const vx = pt.x + rad * (cos * N.x + sin * B.x);
+        const vy = pt.y + rad * (cos * N.y + sin * B.y);
+        const vz = pt.z + rad * (cos * N.z + sin * B.z);
+        positions.push(vx, vy, vz);
+        uvs.push(j / radialSegs, t);
+      }
+    }
+
+    for (let i = 0; i < tubularSegs; i++) {
+      for (let j = 0; j < radialSegs; j++) {
+        const a = i * (radialSegs + 1) + j;
+        const b = (i + 1) * (radialSegs + 1) + j;
+        const c = (i + 1) * (radialSegs + 1) + (j + 1);
+        const d = i * (radialSegs + 1) + (j + 1);
+        indices.push(a, b, d);
+        indices.push(b, c, d);
+      }
+    }
+
+    // End caps
+    const startCenterIdx = positions.length / 3;
+    const pStart = curve.getPointAt(0);
+    positions.push(pStart.x, pStart.y, pStart.z);
+    uvs.push(0.5, 0);
+    for (let j = 0; j < radialSegs; j++) {
+      indices.push(startCenterIdx, j + 1, j);
+    }
+
+    const endCenterIdx = positions.length / 3;
+    const pEnd = curve.getPointAt(1);
+    positions.push(pEnd.x, pEnd.y, pEnd.z);
+    uvs.push(0.5, 1);
+    const endRing = tubularSegs * (radialSegs + 1);
+    for (let j = 0; j < radialSegs; j++) {
+      indices.push(endCenterIdx, endRing + j, endRing + j + 1);
+    }
+
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+    geo.setIndex(indices);
+    geo.computeVertexNormals();
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    return mesh;
+  }
+
+  // -------------------------------------------------------------
+  // MAIN CHARACTER GROUP
+  // -------------------------------------------------------------
+  const figureGroup = new THREE.Group();
+  scene.add(figureGroup);
+
+  function updateLayout() {
+    const isDesktop = window.innerWidth > 900;
+    if (isDesktop) {
+      figureGroup.position.set(3.2, 2.3, 0);
+      figureGroup.scale.set(0.80, 0.80, 0.80);
+    } else {
+      figureGroup.position.set(0, 2.5, 0);
+      figureGroup.scale.set(0.58, 0.58, 0.58);
+    }
+  }
+  updateLayout();
+
+  // -------------------------------------------------------------
+  // 1. HEAD, NECK & HAIR (Balanced Heroic Proportions)
+  // -------------------------------------------------------------
+  const headAssembly = new THREE.Group();
+  headAssembly.scale.set(0.76, 0.76, 0.76);
+  headAssembly.position.set(0, -0.35, 0);
+  figureGroup.add(headAssembly);
+
+  const headGroup = new THREE.Group();
+  headAssembly.add(headGroup);
+
+  const loader = new THREE.GLTFLoader();
+  loader.load('/static/LeePerrySmith.glb', function(gltf) {
+    gltf.scene.traverse(function(child) {
+      if (child.isMesh) {
+        // Permanently trim bust below neck (local y < -1.15) so no bare shoulders/back ever poke out
+        const geo = child.geometry;
+        const pos = geo.attributes.position;
+        if (geo.index) {
+          const oldIdx = geo.index.array;
+          const newIdx = [];
+          for (let i = 0; i < oldIdx.length; i += 3) {
+            const i0 = oldIdx[i], i1 = oldIdx[i + 1], i2 = oldIdx[i + 2];
+            if (pos.getY(i0) > -1.15 && pos.getY(i1) > -1.15 && pos.getY(i2) > -1.15) {
+              newIdx.push(i0, i1, i2);
+            }
+          }
+          geo.setIndex(newIdx);
+        }
+        child.material = skinMat;
+        child.castShadow = true;
+        child.receiveShadow = true;
+        geo.computeVertexNormals();
+      }
+    });
+    headGroup.add(gltf.scene);
+  }, undefined, function() {
+    const fallbackGeo = new THREE.SphereGeometry(2.4, 48, 48);
+    fallbackGeo.scale(0.82, 1.05, 0.92);
+    const fallbackMesh = new THREE.Mesh(fallbackGeo, skinMat);
+    fallbackMesh.position.set(0, 1.2, 0);
+    headGroup.add(fallbackMesh);
+  });
+
+  // Solid Neck Column bridging head seamlessly into shirt collar
+  const neckColumn = new THREE.Mesh(new THREE.CylinderGeometry(0.76, 0.90, 1.65, 28), skinMat);
+  neckColumn.position.set(0, -1.05, -0.08);
+  figureGroup.add(neckColumn);
+
+  // Sculpted Full Hair (Smoothly covers entire crown, sides, and back of head down to nape)
+  const hairGroup = new THREE.Group();
+  headGroup.add(hairGroup);
+
+  // Main smooth back & top skull hair shell
+  const hairCapGeo = new THREE.SphereGeometry(1.94, 48, 36, 0, Math.PI * 2, 0, Math.PI * 0.64);
+  hairCapGeo.scale(0.92, 1.06, 1.14);
+  const hairCap = new THREE.Mesh(hairCapGeo, hairMat);
+  hairCap.position.set(0, 2.08, -0.28);
+  hairCap.rotation.x = -0.34;
+  hairGroup.add(hairCap);
+
+  // Smooth nape/occipital hair volume covering lower back of head down to neck
+  const napeGeo = new THREE.CylinderGeometry(1.42, 1.08, 1.85, 32, 1, false, Math.PI * 0.65, Math.PI * 1.70);
+  napeGeo.scale(0.92, 1.0, 1.05);
+  const napeHair = new THREE.Mesh(napeGeo, hairMat);
+  napeHair.position.set(0, 0.92, -0.58);
+  napeHair.rotation.x = 0.14;
+  hairGroup.add(napeHair);
+
+  // Corporate Right Temple & Side-Part Hair (cleanly below fedora brim)
+  const corpHairGeo = new THREE.SphereGeometry(0.95, 24, 20);
+  corpHairGeo.scale(0.75, 0.55, 1.15);
+  const corpHair = new THREE.Mesh(corpHairGeo, hairMat);
+  corpHair.position.set(0.68, 2.78, 0.06);
+  corpHair.rotation.set(0.12, -0.15, -0.22);
+  hairGroup.add(corpHair);
+
+  const sideburnGeo = new THREE.BoxGeometry(0.24, 0.96, 0.60);
+  const rightSideburn = new THREE.Mesh(sideburnGeo, hairMat);
+  rightSideburn.position.set(1.52, 1.88, -0.02);
+  rightSideburn.rotation.z = 0.08;
+  hairGroup.add(rightSideburn);
+
+  const leftSideburn = new THREE.Mesh(sideburnGeo, hairMat);
+  leftSideburn.position.set(-1.52, 1.88, -0.02);
+  leftSideburn.rotation.z = -0.08;
+  hairGroup.add(leftSideburn);
+
+  // Open Realistic 3D Eyes (Full visible sclera, iris, pupil, catchlight + sculpted eyelids)
+  function createOpenEye(xPos) {
+    const eg = new THREE.Group();
+    eg.position.set(xPos, 1.44, 1.94);
+
+    // Almond-shaped white sclera sitting cleanly in front of the closed-lid socket
+    const scleraGeo = new THREE.SphereGeometry(0.24, 28, 22);
+    scleraGeo.scale(1.26, 0.68, 0.42);
+    const sclera = new THREE.Mesh(
+      scleraGeo,
+      new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.16, metalness: 0.02 })
+    );
+    eg.add(sclera);
+
+    const irisGeo = new THREE.SphereGeometry(0.12, 24, 18);
+    irisGeo.scale(1.0, 1.0, 0.38);
+    const iris = new THREE.Mesh(
+      irisGeo,
+      new THREE.MeshStandardMaterial({ color: 0x2b3a67, roughness: 0.24, metalness: 0.1 })
+    );
+    iris.position.set(0, 0, 0.075);
+    eg.add(iris);
+
+    const pupilGeo = new THREE.SphereGeometry(0.062, 18, 14);
+    pupilGeo.scale(1.0, 1.0, 0.38);
+    const pupil = new THREE.Mesh(
+      pupilGeo,
+      new THREE.MeshBasicMaterial({ color: 0x05070e })
+    );
+    pupil.position.set(0, 0, 0.102);
+    eg.add(pupil);
+
+    const catchlight = new THREE.Mesh(
+      new THREE.SphereGeometry(0.022, 8, 8),
+      new THREE.MeshBasicMaterial({ color: 0xffffff })
+    );
+    catchlight.position.set(0.04, 0.04, 0.122);
+    eg.add(catchlight);
+
+    // Upper & lower skin-toned eyelid rims framing the open eye naturally
+    const lidMat = new THREE.MeshStandardMaterial({ color: 0xb6826f, roughness: 0.65 });
+    const upperLid = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.036, 12, 28, Math.PI), lidMat);
+    upperLid.scale.set(1.22, 0.68, 0.55);
+    upperLid.position.set(0, 0.02, 0.03);
+    eg.add(upperLid);
+
+    const lowerLid = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.026, 10, 28, Math.PI), lidMat);
+    lowerLid.scale.set(1.20, 0.58, 0.50);
+    lowerLid.rotation.z = Math.PI;
+    lowerLid.position.set(0, -0.02, 0.025);
+    eg.add(lowerLid);
+
+    return eg;
+  }
+  headGroup.add(createOpenEye(-0.68));
+  headGroup.add(createOpenEye(0.68));
+
+  // -------------------------------------------------------------
+  // 2. DETECTIVE HEADGEAR & MONOCLE (LEFT HALF)
+  // -------------------------------------------------------------
+  const detectiveGroup = new THREE.Group();
+  headAssembly.add(detectiveGroup);
+
+  const hatPivot = new THREE.Group();
+  hatPivot.position.set(-0.18, 2.86, 0.08);
+  detectiveGroup.add(hatPivot);
+
+  const hatMeshGroup = new THREE.Group();
+  hatPivot.add(hatMeshGroup);
+
+  const hatFeltMat = new THREE.MeshStandardMaterial({
+    color: 0x1a1430,
+    bumpMap: fabricBump,
+    bumpScale: 0.025,
+    roughness: 0.85,
+    metalness: 0.1
+  });
+  const hatBandMat = new THREE.MeshStandardMaterial({
+    color: 0x8a7ae8,
+    roughness: 0.32,
+    metalness: 0.28
+  });
+
+  const brimGeo = new THREE.CylinderGeometry(2.42, 2.62, 0.09, 56, 1, false);
+  const brimPos = brimGeo.attributes.position;
+  for (let i = 0; i < brimPos.count; i++) {
+    const vx = brimPos.getX(i);
+    const vz = brimPos.getZ(i);
+    const r = Math.sqrt(vx * vx + vz * vz);
+    if (r > 1.5) {
+      const wave = -0.22 * (vz / 2.6) + 0.14 * Math.pow(vx / 2.5, 2);
+      brimPos.setY(i, brimPos.getY(i) + wave);
+    }
+  }
+  brimGeo.scale(1.0, 1.0, 1.15);
+  brimGeo.computeVertexNormals();
+  const hatBrim = new THREE.Mesh(brimGeo, hatFeltMat);
+  hatBrim.castShadow = true;
+  hatMeshGroup.add(hatBrim);
+
+  const crownGeo = new THREE.CylinderGeometry(1.38, 1.72, 1.38, 48, 8);
+  const crownPos = crownGeo.attributes.position;
+  for (let i = 0; i < crownPos.count; i++) {
+    const vx = crownPos.getX(i);
+    const vy = crownPos.getY(i);
+    const vz = crownPos.getZ(i);
+    if (vy > 0.15 && vz > 0.2) {
+      const pinch = Math.exp(-Math.pow((Math.abs(vx) - 0.65) * 2.2, 2)) * 0.26;
+      crownPos.setX(i, vx * (1 - pinch * 0.45));
+    }
+    if (vy > 0.55) {
+      const crease = Math.exp(-Math.pow(vx * 2.2, 2)) * 0.18;
+      crownPos.setY(i, vy - crease);
+    }
+  }
+  crownGeo.scale(0.94, 1.0, 1.12);
+  crownGeo.computeVertexNormals();
+  const hatCrown = new THREE.Mesh(crownGeo, hatFeltMat);
+  hatCrown.position.set(0, 0.68, -0.05);
+  hatCrown.castShadow = true;
+  hatMeshGroup.add(hatCrown);
+
+  const hatBandGeo = new THREE.CylinderGeometry(1.66, 1.73, 0.28, 48);
+  hatBandGeo.scale(0.95, 1.0, 1.13);
+  const hatBand = new THREE.Mesh(hatBandGeo, hatBandMat);
+  hatBand.position.set(0, 0.16, -0.05);
+  hatMeshGroup.add(hatBand);
+
+  hatMeshGroup.rotation.z = -0.15;
+  hatMeshGroup.rotation.x = 0.08;
+
+  // B. Split Black Eyeglasses (Left: Round Vintage Detective Specs | Right: Rectangular Corporate Specs)
+  const specsGroup = new THREE.Group();
+  headAssembly.add(specsGroup);
+
+  const blackSpecMat = new THREE.MeshStandardMaterial({
+    color: 0x0b0c10,
+    roughness: 0.28,
+    metalness: 0.35
+  });
+
+  // Center Nose Bridge connecting both halves seamlessly
+  const bridgeCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(-0.26, 1.48, 2.18),
+    new THREE.Vector3(0.0, 1.53, 2.24),
+    new THREE.Vector3(0.26, 1.48, 2.18)
+  ]);
+  specsGroup.add(new THREE.Mesh(new THREE.TubeGeometry(bridgeCurve, 12, 0.036, 8, false), blackSpecMat));
+
+  // 1. DETECTIVE LEFT SPEC (Round Noir Frame + Subtle Scanner Tint + Temple Arm)
+  const detSpecGroup = new THREE.Group();
+  detSpecGroup.position.set(-0.68, 1.44, 2.18);
+  specsGroup.add(detSpecGroup);
+
+  const detRim = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.044, 16, 48), blackSpecMat);
+  detSpecGroup.add(detRim);
+
+  // Subtle detective dark-violet tinted lens (open eye remains visible behind it)
+  const detLens = new THREE.Mesh(
+    new THREE.CircleGeometry(0.40, 32),
+    new THREE.MeshBasicMaterial({ color: 0x3b2d66, transparent: true, opacity: 0.28, side: THREE.DoubleSide })
+  );
+  detSpecGroup.add(detLens);
+
+  // Subtle rotating HUD reticle inside detective lens
+  const reticleMesh = new THREE.Mesh(
+    new THREE.RingGeometry(0.22, 0.25, 4, 1),
+    new THREE.MeshBasicMaterial({ color: 0x06b6d4, transparent: true, opacity: 0.65, side: THREE.DoubleSide })
+  );
+  reticleMesh.position.z = 0.012;
+  detSpecGroup.add(reticleMesh);
+
+  const ringMat = new THREE.MeshStandardMaterial({
+    color: 0x6e64c8,
+    metalness: 0.85,
+    roughness: 0.2,
+    emissive: 0x5a3aa6,
+    emissiveIntensity: 0.5
+  });
+
+  // Detective Left Temple Arm to Left Ear
+  const leftTempleCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(-0.42, 0.06, 0),
+    new THREE.Vector3(-0.78, 0.04, -0.65),
+    new THREE.Vector3(-1.12, -0.02, -2.12)
+  ]);
+  detSpecGroup.add(new THREE.Mesh(new THREE.TubeGeometry(leftTempleCurve, 20, 0.030, 8, false), blackSpecMat));
+
+  // 2. CORPORATE RIGHT SPEC (Sleek Rectangular Executive Frame + Clear Anti-Reflective Lens + Temple Arm)
+  const corpSpecGroup = new THREE.Group();
+  corpSpecGroup.position.set(0.68, 1.44, 2.18);
+  specsGroup.add(corpSpecGroup);
+
+  // Rectangular executive frame built from 4 rounded-corner bars
+  const frameShape = new THREE.Shape();
+  const fw = 0.45, fh = 0.30, fr = 0.08;
+  frameShape.moveTo(-fw + fr, -fh);
+  frameShape.lineTo(fw - fr, -fh);
+  frameShape.quadraticCurveTo(fw, -fh, fw, -fh + fr);
+  frameShape.lineTo(fw, fh - fr);
+  frameShape.quadraticCurveTo(fw, fh, fw - fr, fh);
+  frameShape.lineTo(-fw + fr, fh);
+  frameShape.quadraticCurveTo(-fw, fh, -fw, fh - fr);
+  frameShape.lineTo(-fw, -fh + fr);
+  frameShape.quadraticCurveTo(-fw, -fh, -fw + fr, -fh);
+
+  const innerHole = new THREE.Path();
+  const iw = 0.37, ih = 0.22, ir = 0.05;
+  innerHole.moveTo(-iw + ir, -ih);
+  innerHole.lineTo(iw - ir, -ih);
+  innerHole.quadraticCurveTo(iw, -ih, iw, -ih + ir);
+  innerHole.lineTo(iw, ih - ir);
+  innerHole.quadraticCurveTo(iw, ih, iw - ir, ih);
+  innerHole.lineTo(-iw + ir, ih);
+  innerHole.quadraticCurveTo(-iw, ih, -iw, ih - ir);
+  innerHole.lineTo(-iw, -ih + ir);
+  innerHole.quadraticCurveTo(-iw, -ih, -iw + ir, -ih);
+  frameShape.holes.push(innerHole);
+
+  const corpFrameGeo = new THREE.ExtrudeGeometry(frameShape, {
+    depth: 0.05,
+    bevelEnabled: true,
+    bevelSegments: 2,
+    bevelSize: 0.014,
+    bevelThickness: 0.014
+  });
+  const corpFrame = new THREE.Mesh(corpFrameGeo, blackSpecMat);
+  corpFrame.position.z = -0.025;
+  corpSpecGroup.add(corpFrame);
+
+  // Clear executive lens with subtle emerald-cyan anti-reflective sheen
+  const corpLens = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.74, 0.44),
+    new THREE.MeshBasicMaterial({ color: 0xa7f3d0, transparent: true, opacity: 0.14, side: THREE.DoubleSide })
+  );
+  corpSpecGroup.add(corpLens);
+
+  // Corporate Right Temple Arm to Right Ear
+  const rightTempleCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0.45, 0.06, 0),
+    new THREE.Vector3(0.78, 0.04, -0.65),
+    new THREE.Vector3(1.12, -0.02, -2.12)
+  ]);
+  corpSpecGroup.add(new THREE.Mesh(new THREE.TubeGeometry(rightTempleCurve, 20, 0.030, 8, false), blackSpecMat));
+
+  // -------------------------------------------------------------
+  // 3. CORPORATE HEADSET (RIGHT EAR)
+  // -------------------------------------------------------------
+  const corporateGroup = new THREE.Group();
+  headAssembly.add(corporateGroup);
+
+  const headsetGroup = new THREE.Group();
+  headsetGroup.position.set(1.74, 1.42, -0.16);
+  corporateGroup.add(headsetGroup);
+
+  const earpieceMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, metalness: 0.85, roughness: 0.18 });
+  const earpiece = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 0.22, 24), earpieceMat);
+  earpiece.rotation.z = Math.PI / 2;
+  headsetGroup.add(earpiece);
+
+  const chromeRing = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.025, 16, 24), chromeMat);
+  chromeRing.rotation.y = Math.PI / 2;
+  headsetGroup.add(chromeRing);
+
+  const micCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0.05, -0.05, 0.1),
+    new THREE.Vector3(-0.35, -0.32, 0.85),
+    new THREE.Vector3(-1.16, -0.78, 1.88)
+  ]);
+  headsetGroup.add(new THREE.Mesh(new THREE.TubeGeometry(micCurve, 24, 0.02, 8, false), earpieceMat));
+  const micTip = new THREE.Mesh(new THREE.SphereGeometry(0.042, 12, 12), chromeMat);
+  micTip.position.set(-1.16, -0.78, 1.88);
+  headsetGroup.add(micTip);
+
+  const ledMesh = new THREE.Mesh(new THREE.SphereGeometry(0.055, 16, 16), new THREE.MeshBasicMaterial({ color: 0x10b981 }));
+  ledMesh.position.set(0.12, 0.11, 0.06);
+  headsetGroup.add(ledMesh);
+
+  // -------------------------------------------------------------
+  // 4. SOLID FULL-BODY TORSO, SHIRT & SPLIT TAILORED GARMENTS
+  // -------------------------------------------------------------
+  const bodyGroup = new THREE.Group();
+  figureGroup.add(bodyGroup);
+
+  // Solid Inner Dress Shirt Torso (tucked cleanly inside coat & blazer, visible in V-neck)
+  const innerTorsoGeo = new THREE.CylinderGeometry(1.05, 1.10, 4.45, 32);
+  innerTorsoGeo.scale(1.15, 1.0, 0.52);
+  const innerTorso = new THREE.Mesh(innerTorsoGeo, shirtMat);
+  innerTorso.position.set(0, -3.75, 0.04);
+  innerTorso.castShadow = true;
+  innerTorso.receiveShadow = true;
+  bodyGroup.add(innerTorso);
+
+  // Solid Dress Shirt Collar & Folded Points
+  const collarRing = new THREE.Mesh(new THREE.CylinderGeometry(0.92, 1.15, 0.72, 32), shirtMat);
+  collarRing.position.set(0, -1.52, -0.04);
+  bodyGroup.add(collarRing);
+
+  const rightCollar = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.44, 0.14), shirtMat);
+  rightCollar.position.set(0.48, -1.78, 0.92);
+  rightCollar.rotation.set(-0.32, -0.42, -0.34);
+  bodyGroup.add(rightCollar);
+
+  const leftCollar = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.44, 0.14), shirtMat);
+  leftCollar.position.set(-0.48, -1.78, 0.92);
+  leftCollar.rotation.set(-0.32, 0.42, 0.34);
+  bodyGroup.add(leftCollar);
+
+  // SOLID Corporate Right Suit Blazer (X >= 0, thickness = 0.22)
+  const blazerTorso = createSolidHalfCoat(1, -1.55, -6.10, 2.28, 1.15, 0.22, 0.10, 0.56, blazerMat);
+  bodyGroup.add(blazerTorso);
+
+  // Solid Corporate Notched Lapel
+  const rightLapelCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0.42, -1.72, 0.96),
+    new THREE.Vector3(0.98, -2.35, 1.18),
+    new THREE.Vector3(0.75, -3.05, 1.22),
+    new THREE.Vector3(0.10, -3.95, 1.18)
+  ]);
+  const rightLapelGeo = new THREE.TubeGeometry(rightLapelCurve, 24, 0.20, 8, false);
+  rightLapelGeo.scale(1.05, 1.0, 0.40);
+  bodyGroup.add(new THREE.Mesh(rightLapelGeo, blazerMat));
+
+  // Emerald Pocket Square
+  const pocketSq = new THREE.Mesh(
+    new THREE.BoxGeometry(0.48, 0.24, 0.08),
+    new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.35, metalness: 0.2 })
+  );
+  pocketSq.position.set(1.25, -2.92, 1.12);
+  pocketSq.rotation.set(-0.12, 0.36, 0.10);
+  bodyGroup.add(pocketSq);
+
+  // Solid Royal Purple Silk Tie + Windsor Knot + Gold Tie Clip
+  const tieKnot = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.34, 6), tieMat);
+  tieKnot.position.set(0.08, -1.92, 1.06);
+  tieKnot.rotation.x = Math.PI - 0.22;
+  bodyGroup.add(tieKnot);
+
+  const tieBladeShape = new THREE.Shape();
+  tieBladeShape.moveTo(-0.13, 0);
+  tieBladeShape.lineTo(0.13, 0);
+  tieBladeShape.lineTo(0.18, -1.85);
+  tieBladeShape.lineTo(0.0, -2.18);
+  tieBladeShape.lineTo(-0.18, -1.85);
+  tieBladeShape.closePath();
+  const tieBlade = new THREE.Mesh(
+    new THREE.ExtrudeGeometry(tieBladeShape, { depth: 0.07, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02 }),
+    tieMat
+  );
+  tieBlade.position.set(0.08, -2.02, 1.06);
+  tieBlade.rotation.x = -0.02;
+  bodyGroup.add(tieBlade);
+
+  const tieClip = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.055, 0.045), goldMat);
+  tieClip.position.set(0.10, -3.05, 1.17);
+  bodyGroup.add(tieClip);
+
+  // Corporate ID Lanyard & Badge
+  const lanyardCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0.75, -1.65, 0.86),
+    new THREE.Vector3(1.02, -2.70, 1.18),
+    new THREE.Vector3(1.10, -3.65, 1.20)
+  ]);
+  bodyGroup.add(new THREE.Mesh(new THREE.TubeGeometry(lanyardCurve, 18, 0.028, 8, false), tieMat));
+
+  const badgeGroup = new THREE.Group();
+  badgeGroup.position.set(1.12, -4.02, 1.22);
+  badgeGroup.rotation.set(-0.04, 0.24, 0.04);
+  bodyGroup.add(badgeGroup);
+  badgeGroup.add(new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.68, 0.035), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.25 })));
+  const badgeHeader = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.17, 0.04), new THREE.MeshBasicMaterial({ color: 0x10b981 }));
+  badgeHeader.position.y = 0.25;
+  badgeGroup.add(badgeHeader);
+
+  // SOLID Detective Left Trench Coat (X <= 0, thickness = 0.24, mid-thigh flare)
+  const trenchTorso = createSolidHalfCoat(-1, -1.52, -7.85, 2.34, 1.20, 0.24, 0.45, 0.42, trenchMat);
+  bodyGroup.add(trenchTorso);
+
+  // Solid Popped Trench Collar
+  const poppedCollarGeo = new THREE.CylinderGeometry(1.12, 1.32, 0.85, 28, 1, false, Math.PI * 0.55, Math.PI * 0.90);
+  const poppedCollar = new THREE.Mesh(poppedCollarGeo, trenchMat);
+  poppedCollar.position.set(-0.06, -1.42, -0.06);
+  bodyGroup.add(poppedCollar);
+
+  // Solid Detective Wide Lapel
+  const leftLapelCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(-0.46, -1.72, 0.96),
+    new THREE.Vector3(-1.12, -2.40, 1.20),
+    new THREE.Vector3(-0.88, -3.25, 1.26),
+    new THREE.Vector3(-0.12, -4.25, 1.22)
+  ]);
+  const leftLapelGeo = new THREE.TubeGeometry(leftLapelCurve, 24, 0.24, 8, false);
+  leftLapelGeo.scale(1.1, 1.0, 0.40);
+  bodyGroup.add(new THREE.Mesh(leftLapelGeo, trenchMat));
+
+  // Detective Epaulette + Gold Magnifying Pin
+  const epaulette = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.12, 0.38), trenchDarkMat);
+  epaulette.position.set(-1.62, -1.96, 0.04);
+  epaulette.rotation.z = 0.25;
+  bodyGroup.add(epaulette);
+
+  const pinGroup = new THREE.Group();
+  pinGroup.position.set(-1.05, -2.85, 1.30);
+  pinGroup.rotation.y = -0.25;
+  pinGroup.add(new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.022, 12, 24), goldMat));
+  const pinH = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.20, 10), goldMat);
+  pinH.position.set(0.10, -0.12, 0);
+  pinH.rotation.z = -0.7;
+  pinGroup.add(pinH);
+  bodyGroup.add(pinGroup);
+
+  // Double-Breasted Buttons & Solid Waist Belt on Left Half
+  for (let b = 0; b < 3; b++) {
+    const btn = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.06, 16), trenchDarkMat);
+    btn.rotation.x = Math.PI / 2;
+    btn.position.set(-0.45, -3.55 - b * 0.90, 1.14 - b * 0.03);
+    bodyGroup.add(btn);
+  }
+  const trenchBelt = new THREE.Mesh(
+    new THREE.CylinderGeometry(1.92, 1.96, 0.34, 32, 1, false, Math.PI * 0.5, Math.PI),
+    trenchDarkMat
+  );
+  trenchBelt.scale.set(1.0, 1.0, 0.56);
+  trenchBelt.position.set(0, -4.80, 0);
+  bodyGroup.add(trenchBelt);
+
+  const beltBuckle = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.40, 0.12), goldMat);
+  beltBuckle.position.set(-0.18, -4.80, 1.15);
+  bodyGroup.add(beltBuckle);
+
+  // -------------------------------------------------------------
+  // 5. SEAMLESS SOLID ARMS, HANDS & PROPS (Continuous Spline Meshes)
+  // -------------------------------------------------------------
+  function createSculptedHand(side, mat) {
+    const hg = new THREE.Group();
+    hg.add(new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.46, 0.22), mat));
+    for (let f = 0; f < 4; f++) {
+      const finger = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.04, 0.32, 10), mat);
+      finger.position.set((f - 1.5) * 0.088, -0.31, 0.07);
+      finger.rotation.x = 0.55;
+      hg.add(finger);
+    }
+    const thumb = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.045, 0.28, 10), mat);
+    thumb.position.set(-side * 0.21, -0.08, 0.12);
+    thumb.rotation.set(0.4, 0, side * 0.5);
+    hg.add(thumb);
+    return hg;
+  }
+
+  // A. LEFT ARM (Continuous Solid Trench Sleeve from shoulder socket -> elbow -> wrist)
+  const leftArmPivot = new THREE.Group();
+  bodyGroup.add(leftArmPivot);
+
+  const leftArmMesh = createSolidLimb(
+    [
+      new THREE.Vector3(-1.75, -2.35, 0.0),   // Inside torso shoulder socket
+      new THREE.Vector3(-2.45, -2.55, 0.05),  // Deltoid
+      new THREE.Vector3(-2.72, -4.20, 0.28),  // Elbow
+      new THREE.Vector3(-2.22, -5.05, 1.48),  // Forearm
+      new THREE.Vector3(-1.85, -5.25, 2.05)   // Wrist
+    ],
+    [0.64, 0.58, 0.48, 0.42, 0.36],
+    28, 18, trenchMat
+  );
+  leftArmPivot.add(leftArmMesh);
+
+  const leftCuff = new THREE.Mesh(new THREE.CylinderGeometry(0.40, 0.40, 0.20, 20), trenchDarkMat);
+  leftCuff.position.set(-1.95, -5.20, 1.90);
+  leftCuff.rotation.set(1.25, 0, 0.42);
+  leftArmPivot.add(leftCuff);
+
+  const leftHand = createSculptedHand(-1, skinMat);
+  leftHand.position.set(-1.82, -5.28, 2.18);
+  leftHand.rotation.set(-0.50, 0.35, 0.15);
+  leftArmPivot.add(leftHand);
+
+  // 3D Magnifying Glass in Left Hand
+  const handMagGroup = new THREE.Group();
+  handMagGroup.position.set(-1.78, -5.08, 2.40);
+  handMagGroup.rotation.set(0.22, 0.32, -0.20);
+  leftArmPivot.add(handMagGroup);
+
+  const magHandle = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.09, 1.05, 16), leatherDarkMat);
+  magHandle.position.y = -0.52;
+  handMagGroup.add(magHandle);
+  const magRim = new THREE.Mesh(new THREE.TorusGeometry(0.70, 0.075, 16, 48), ringMat);
+  magRim.position.y = 0.70;
+  handMagGroup.add(magRim);
+  const magLens = new THREE.Mesh(
+    new THREE.CircleGeometry(0.65, 32),
+    new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.30, side: THREE.DoubleSide })
+  );
+  magLens.position.y = 0.70;
+  handMagGroup.add(magLens);
+
+  // B. RIGHT ARM (Continuous Solid Blazer Sleeve from shoulder socket -> elbow -> wrist)
+  const rightArmMesh = createSolidLimb(
+    [
+      new THREE.Vector3(1.75, -2.35, 0.0),   // Inside torso shoulder socket
+      new THREE.Vector3(2.42, -2.55, 0.02),  // Deltoid
+      new THREE.Vector3(2.62, -4.35, 0.10),  // Elbow
+      new THREE.Vector3(2.60, -5.85, 0.25),  // Forearm
+      new THREE.Vector3(2.55, -6.55, 0.35)   // Wrist
+    ],
+    [0.62, 0.56, 0.46, 0.40, 0.35],
+    28, 18, blazerMat
+  );
+  bodyGroup.add(rightArmMesh);
+
+  // Crisp White Dress Shirt Cuff + Gold Watch
+  const rightShirtCuff = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.33, 0.26, 20), shirtMat);
+  rightShirtCuff.position.set(2.54, -6.68, 0.37);
+  rightShirtCuff.rotation.set(0.14, 0, -0.05);
+  bodyGroup.add(rightShirtCuff);
+
+  const wristWatch = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.11, 20), goldMat);
+  wristWatch.position.set(2.53, -6.82, 0.39);
+  wristWatch.rotation.set(0.14, 0, -0.05);
+  bodyGroup.add(wristWatch);
+
+  const rightHand = createSculptedHand(1, skinMat);
+  rightHand.position.set(2.52, -7.08, 0.42);
+  rightHand.rotation.set(0.12, -0.2, 0);
+  bodyGroup.add(rightHand);
+
+  // Sleek 3D Corporate Briefcase in Right Hand
+  const briefcaseGroup = new THREE.Group();
+  briefcaseGroup.position.set(2.68, -8.35, 0.44);
+  briefcaseGroup.rotation.set(0.04, -0.18, 0);
+  bodyGroup.add(briefcaseGroup);
+
+  const caseBody = new THREE.Mesh(
+    new THREE.BoxGeometry(0.64, 1.90, 2.45),
+    new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.36, metalness: 0.25 })
+  );
+  caseBody.castShadow = true;
+  briefcaseGroup.add(caseBody);
+
+  const caseTrim = new THREE.Mesh(new THREE.BoxGeometry(0.67, 0.08, 2.48), chromeMat);
+  caseTrim.position.y = 0.52;
+  briefcaseGroup.add(caseTrim);
+
+  for (let cl = -1; cl <= 1; cl += 2) {
+    const clasp = new THREE.Mesh(new THREE.BoxGeometry(0.70, 0.20, 0.22), goldMat);
+    clasp.position.set(0, 0.52, cl * 0.68);
+    briefcaseGroup.add(clasp);
+  }
+  const caseHandle = new THREE.Mesh(new THREE.TorusGeometry(0.30, 0.055, 12, 24, Math.PI), leatherDarkMat);
+  caseHandle.position.set(-0.06, 0.95, 0);
+  caseHandle.rotation.y = Math.PI / 2;
+  briefcaseGroup.add(caseHandle);
+
+  // -------------------------------------------------------------
+  // 6. SOLID PELVIS, TAPERED TROUSERS & POLISHED OXFORD SHOES
+  // -------------------------------------------------------------
+  const legsGroup = new THREE.Group();
+  bodyGroup.add(legsGroup);
+
+  // Solid Pelvis Block connecting torso seamlessly to legs
+  const pelvisLeft = new THREE.Mesh(
+    new THREE.CylinderGeometry(1.55, 1.42, 1.35, 24, 1, false, Math.PI * 0.5, Math.PI),
+    trousersLeftMat
+  );
+  pelvisLeft.scale.set(1.0, 1.0, 0.58);
+  pelvisLeft.position.set(0, -6.10, 0);
+  legsGroup.add(pelvisLeft);
+
+  const pelvisRight = new THREE.Mesh(
+    new THREE.CylinderGeometry(1.55, 1.42, 1.35, 24, 1, false, -Math.PI * 0.5, Math.PI),
+    trousersRightMat
+  );
+  pelvisRight.scale.set(1.0, 1.0, 0.58);
+  pelvisRight.position.set(0, -6.10, 0);
+  legsGroup.add(pelvisRight);
+
+  // Continuous Solid Tapered Legs
+  const leftLegMesh = createSolidLimb(
+    [
+      new THREE.Vector3(-0.85, -6.10, 0),
+      new THREE.Vector3(-0.90, -9.00, 0.05),
+      new THREE.Vector3(-0.92, -12.00, 0)
+    ],
+    [0.80, 0.62, 0.44],
+    20, 20, trousersLeftMat
+  );
+  legsGroup.add(leftLegMesh);
+
+  const rightLegMesh = createSolidLimb(
+    [
+      new THREE.Vector3(0.85, -6.10, 0),
+      new THREE.Vector3(0.90, -9.00, 0.05),
+      new THREE.Vector3(0.92, -12.00, 0)
+    ],
+    [0.80, 0.62, 0.44],
+    20, 20, trousersRightMat
+  );
+  legsGroup.add(rightLegMesh);
+
+  // Polished 3D Oxford Shoes
+  function createDressShoe(xPos) {
+    const sg = new THREE.Group();
+    sg.position.set(xPos, -12.28, 0.32);
+    const upper = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.54, 1.80), leatherDarkMat);
+    upper.castShadow = true;
+    sg.add(upper);
+    const toe = new THREE.Mesh(new THREE.SphereGeometry(0.48, 16, 16), leatherDarkMat);
+    toe.scale.set(1.0, 0.56, 1.32);
+    toe.position.set(0, -0.02, 0.76);
+    sg.add(toe);
+    const heel = new THREE.Mesh(new THREE.BoxGeometry(0.94, 0.22, 0.60), trenchDarkMat);
+    heel.position.set(0, -0.32, -0.55);
+    sg.add(heel);
+    return sg;
+  }
+  legsGroup.add(createDressShoe(-0.92));
+  legsGroup.add(createDressShoe(0.92));
+
+  // -------------------------------------------------------------
+  // 7. GLOWING VERIFICATION PEDESTAL & CENTER SEAM (X = 0)
+  // -------------------------------------------------------------
+  const pedestalRing = new THREE.Mesh(
+    new THREE.TorusGeometry(3.9, 0.055, 16, 64),
+    new THREE.MeshBasicMaterial({ color: 0x8a7ae8, transparent: true, opacity: 0.65 })
+  );
+  pedestalRing.rotation.x = Math.PI / 2;
+  pedestalRing.position.set(0, -12.68, 0);
+  figureGroup.add(pedestalRing);
+
+  const pedestalDisc = new THREE.Mesh(
+    new THREE.CircleGeometry(3.85, 64),
+    new THREE.MeshBasicMaterial({ color: 0x1a1338, transparent: true, opacity: 0.48, side: THREE.DoubleSide })
+  );
+  pedestalDisc.rotation.x = Math.PI / 2;
+  pedestalDisc.position.set(0, -12.71, 0);
+  figureGroup.add(pedestalDisc);
+
+  const scanPlaneGeo = new THREE.PlaneGeometry(0.06, 17.5);
+  const scanPlaneMat = new THREE.MeshBasicMaterial({
+    color: 0x10b981,
+    transparent: true,
+    opacity: 0,
+    side: THREE.DoubleSide
+  });
+  const scanPlane = new THREE.Mesh(scanPlaneGeo, scanPlaneMat);
+  scanPlane.position.set(0, -4.3, 2.25);
+  figureGroup.add(scanPlane);
+
+  // -------------------------------------------------------------
+  // 8. MOUSE LOOK, DRAG-TO-ROTATE & ANIMATION LOOP
+  // -------------------------------------------------------------
+  let targetRotX = 0;
+  let targetRotY = -0.08;
+  let dragOffsetY = 0;
+  let isDragging = false;
+  let prevMouseX = 0;
+  let currentRotX = 0;
+  let currentRotY = -0.08;
+
+  window.addEventListener('mousedown', function(e) {
+    if (e.target.closest('a, button')) return;
+    isDragging = true;
+    prevMouseX = e.clientX;
+  });
+
+  window.addEventListener('mouseup', function() {
+    isDragging = false;
+  });
+
+  window.addEventListener('mousemove', function(e) {
+    if (isDragging) {
+      const dx = e.clientX - prevMouseX;
+      prevMouseX = e.clientX;
+      dragOffsetY += dx * 0.009;
+    }
+    const normX = (e.clientX / window.innerWidth) * 2 - 1;
+    const normY = -(e.clientY / window.innerHeight) * 2 + 1;
+    targetRotY = normX * 0.25 + dragOffsetY;
+    targetRotX = -normY * 0.12;
+  });
+
+  window.addEventListener('touchmove', function(e) {
+    if (e.touches && e.touches.length > 0) {
+      const touch = e.touches[0];
+      const normX = (touch.clientX / window.innerWidth) * 2 - 1;
+      const normY = -(touch.clientY / window.innerHeight) * 2 + 1;
+      targetRotY = normX * 0.28;
+      targetRotX = -normY * 0.12;
+    }
+  }, { passive: true });
+
+  let isTipping = false;
+  let tipStartTime = 0;
+  const TIP_DURATION = 1050;
+
+  window.triggerDualScan = function() {
+    isTipping = true;
+    tipStartTime = performance.now();
+  };
+
+  let downX = 0;
+  window.addEventListener('pointerdown', function(e) { downX = e.clientX; });
+  window.addEventListener('click', function(e) {
+    if (e.target.closest('a, button')) return;
+    if (Math.abs(e.clientX - downX) < 6) {
+      window.triggerDualScan();
+    }
+  });
+
+  window.addEventListener('resize', function() {
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    renderer.setSize(width, height);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    updateLayout();
+  });
+
+  function animate(now) {
+    requestAnimationFrame(animate);
+
+    currentRotY += (targetRotY - currentRotY) * 0.06;
+    currentRotX += (targetRotX - currentRotX) * 0.06;
+
+    figureGroup.rotation.y = currentRotY;
+    figureGroup.rotation.x = currentRotX;
+
+    const isDesktop = window.innerWidth > 900;
+    const baseY = isDesktop ? 2.3 : 2.5;
+    figureGroup.position.y = baseY + Math.sin(now * 0.0018) * 0.08;
+
+    reticleMesh.rotation.z = now * 0.0028;
+    pedestalRing.material.opacity = 0.5 + Math.sin(now * 0.003) * 0.22;
+
+    if (isTipping) {
+      const elapsed = now - tipStartTime;
+      const progress = Math.min(elapsed / TIP_DURATION, 1.0);
+      const arc = Math.sin(progress * Math.PI);
+
+      hatMeshGroup.position.y = arc * 0.72;
+      hatMeshGroup.position.z = arc * 0.52;
+      hatMeshGroup.rotation.x = 0.08 + arc * 0.38;
+      hatMeshGroup.rotation.z = -0.15 - arc * 0.10;
+
+      leftArmPivot.rotation.x = -arc * 0.14;
+
+      const sweepX = -3.4 + progress * 6.8;
+      scanPlane.position.x = sweepX;
+      scanPlane.material.opacity = arc * 0.85;
+      scanPlane.material.color.setHex(sweepX < 0 ? 0xb69cff : 0x10b981);
+
+      ringMat.emissiveIntensity = 0.65 + arc * 1.5;
+      ledMesh.scale.setScalar(1.0 + arc * 0.9);
+
+      if (progress >= 1.0) {
+        isTipping = false;
+        hatMeshGroup.position.set(0, 0, 0);
+        hatMeshGroup.rotation.set(0.08, 0, -0.15);
+        leftArmPivot.rotation.x = 0;
+        scanPlane.material.opacity = 0;
+        ringMat.emissiveIntensity = 0.65;
+        ledMesh.scale.setScalar(1.0);
+      }
+    }
+
+    renderer.render(scene, camera);
+  }
+
+  requestAnimationFrame(animate);
+})();
+</script>
+</body>
+</html>

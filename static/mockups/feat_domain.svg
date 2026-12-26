@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" fill="none">
+  <rect width="400" height="240" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="16" y="16" width="368" height="42" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <circle cx="36" cy="37" r="10" fill="#eff6ff"/>
+  <path d="M36 32 C38 32, 41 34, 41 37 C41 40, 38 42, 36 42 C34 42, 31 40, 31 37 C31 34, 34 32, 36 32 Z" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="56" y="42" fill="#0f172a" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="600">careers-apexglobal.org</text>
+  <rect x="274" y="27" width="100" height="20" rx="10" fill="#fee2e2"/>
+  <text x="282" y="41" fill="#dc2626" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" font-weight="700">SPOOFED DOMAIN</text>
+  
+  <!-- Breakdown Metrics -->
+  <rect x="16" y="70" width="176" height="72" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="28" y="92" fill="#64748b" font-family="'Plus Jakarta Sans', sans-serif" font-size="11">Domain Age</text>
+  <text x="28" y="118" fill="#dc2626" font-family="'JetBrains Mono', monospace" font-size="18" font-weight="800">4 Days</text>
+  <text x="28" y="132" fill="#ef4444" font-family="'Plus Jakarta Sans', sans-serif" font-size="10">Registered Oct 26, 2026</text>
+  
+  <rect x="208" y="70" width="176" height="72" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="220" y="92" fill="#64748b" font-family="'Plus Jakarta Sans', sans-serif" font-size="11">MX Records (Mail)</text>
+  <text x="220" y="118" fill="#dc2626" font-family="'JetBrains Mono', monospace" font-size="18" font-weight="800">Missing</text>
+  <text x="220" y="132" fill="#ef4444" font-family="'Plus Jakarta Sans', sans-serif" font-size="10">Cannot receive official mail</text>
+  
+  <rect x="16" y="154" width="368" height="70" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="28" y="176" fill="#1e3a8a" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="700">Official Domain Match</text>
+  <text x="28" y="194" fill="#1d4ed8" font-family="'JetBrains Mono', monospace" font-size="12">apexglobal.tech (4,642 days old &bull; Verified)</text>
+  <text x="28" y="210" fill="#475569" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5">Impersonation alert triggered automatically.</text>
+</svg>

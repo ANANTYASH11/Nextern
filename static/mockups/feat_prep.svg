@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" fill="none">
+  <rect width="400" height="240" rx="12" fill="#0f172a"/>
+  <!-- Header -->
+  <rect x="16" y="16" width="368" height="34" rx="6" fill="#1e293b"/>
+  <text x="28" y="37" fill="#38bdf8" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="700">152 Technical Interview Questions</text>
+  <rect x="304" y="23" width="68" height="20" rx="10" fill="#38bdf8" fill-opacity="0.15"/>
+  <text x="312" y="37" fill="#38bdf8" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">HARD</text>
+
+  <!-- Question Box -->
+  <rect x="16" y="60" width="368" height="52" rx="6" fill="#1e293b"/>
+  <text x="28" y="80" fill="#f8fafc" font-family="'Plus Jakarta Sans', sans-serif" font-size="11.5" font-weight="600">
+    Q: How do you design an idempotent payment webhook consumer?
+  </text>
+  <text x="28" y="98" fill="#94a3b8" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5">
+    Asked at: PaySphere, NexusFin, ApexTech &bull; Distributed Systems
+  </text>
+
+  <!-- Code / Model Answer -->
+  <rect x="16" y="122" width="368" height="102" rx="6" fill="#0f172a" stroke="#334155"/>
+  <text x="28" y="142" fill="#e2e8f0" font-family="'JetBrains Mono', monospace" font-size="10.5">
+    <tspan fill="#f43f5e">async def</tspan> <tspan fill="#38bdf8">process_event</tspan>(event_id: str):
+  </text>
+  <text x="44" y="160" fill="#e2e8f0" font-family="'JetBrains Mono', monospace" font-size="10.5">
+    <tspan fill="#f43f5e">if await</tspan> redis.set(f"evt:{event_id}", 1, nx=True, ex=86400):
+  </text>
+  <text x="60" y="178" fill="#10b981" font-family="'JetBrains Mono', monospace" font-size="10.5">
+    # Process transactional ledger update safely
+  </text>
+  <text x="44" y="196" fill="#e2e8f0" font-family="'JetBrains Mono', monospace" font-size="10.5">
+    <tspan fill="#f43f5e">return</tspan> {"status": "duplicate_ignored"}
+  </text>
+</svg>

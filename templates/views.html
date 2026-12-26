@@ -1,0 +1,1933 @@
+<!-- NEXTERN FULL-SCREEN PAGE LOADER -->
+<div class="nextern-loader" id="nextern-page-loader" role="status" aria-live="polite" hidden>
+  <div class="nextern-loader-inner">
+    <div class="nextern-loader-brand">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <path d="M6 22V6" stroke="#5B45C9" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M22 6V17" stroke="#5B45C9" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M6 6L18 21.5L25.5 11" stroke="#5B45C9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="nextern-loader-word" aria-label="nextern">
+        <span>n</span><span>e</span><span>x</span><span>t</span><span>e</span><span>r</span><span>n</span>
+      </span>
+    </div>
+    <div class="nextern-loader-line" aria-hidden="true"></div>
+    <div class="nextern-loader-error" id="nextern-loader-error" hidden>
+      <p id="nextern-loader-error-msg">Loading took longer than expected.</p>
+      <button type="button" class="btn-hero-primary" id="nextern-loader-retry" onclick="retryLoaderNavigation()">Try again</button>
+    </div>
+  </div>
+</div>
+
+<div class="site-frame-card" id="site-frame-card">
+  <!-- SIMPLE WHITE GLOBAL HEADER -->
+  <header class="site-header simple-navbar" id="main-site-header">
+    <div class="header-container">
+      <div class="header-inner">
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <a href="/" id="nav-back-home" class="nav-back-home" onclick="routeLink(event, '/')" hidden>&larr; Back to home</a>
+          <a class="brand-wrap" href="/" onclick="routeLink(event, '/')" aria-label="Nextern Home">
+            <div class="brand-badge-logo" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 28 28" fill="none">
+                <path d="M6 22V6" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M22 6V17" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M6 6L18 21.5L25.5 11" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span class="brand-wordmark">nextern</span>
+          </a>
+        </div>
+
+        <nav class="primary-nav desktop-only simple-nav-links" aria-label="Main Navigation">
+          <a href="/internships" class="nav-item-btn" id="nav-link-internships" onclick="routeLink(event, '/internships', true)">Internships</a>
+          <a href="/jobs" class="nav-item-btn" id="nav-link-jobs" onclick="routeLink(event, '/jobs', true)">Jobs</a>
+          <a href="/hackathons" class="nav-item-btn" id="nav-link-hackathons" onclick="routeLink(event, '/hackathons', true)">Hackathons</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="nav-pref-btn" id="btn-lang-toggle" onclick="toggleLanguage()" aria-label="Switch language">
+            <span id="lang-toggle-text">हिन्दी</span>
+          </button>
+          <button type="button" class="nav-pref-btn" id="btn-theme-toggle" onclick="toggleTheme()" aria-label="Switch colour theme">
+            <span id="theme-toggle-text">Dark</span>
+          </button>
+          <a href="/check" class="btn-check-listing-nav" id="btn-header-check-listing" onclick="routeLink(event, '/check', true)">
+            Check a listing
+          </a>
+          <button type="button" class="nav-pref-btn" id="btn-header-signin" onclick="openAuthModal()">Sign in</button>
+          <div class="header-user-pill" id="header-user-pill" style="display: none;">
+            <button type="button" class="nav-pref-btn" id="header-user-name" onclick="routeLink(event, '/dashboard')" aria-label="Open Account Dashboard"></button>
+            <button type="button" class="nav-pref-btn" id="btn-header-admin" style="display: none;" onclick="routeLink(event, '/admin')">Admin</button>
+            <button type="button" class="nav-pref-btn" id="btn-header-logout" onclick="logoutUser()">Log out</button>
+          </div>
+          <button class="mobile-hamburger-btn mobile-only" id="mobile-hamburger-btn" onclick="toggleMobileDrawer()" title="Open Navigation Menu" aria-label="Open Navigation Menu">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- COMMAND PALETTE OVERLAY (Triggered on search button click or '/') -->
+  <div class="cmd-palette-backdrop" id="command-palette-backdrop" onclick="closeCommandPalette(event)" role="dialog" aria-modal="true" aria-label="Search Opportunities">
+    <div class="cmd-palette-card" onclick="event.stopPropagation()">
+      <div class="cmd-palette-search-row">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" /></svg>
+        <input type="text" id="cmd-palette-input" class="cmd-palette-input" placeholder="Search roles, hackathons, organizers..." autocomplete="off" oninput="handleCommandPaletteSearch(this.value)" onkeydown="handleCommandPaletteKey(event)" />
+        <button class="cmd-close-btn" onclick="closeCommandPalette()" aria-label="Close search">✕</button>
+      </div>
+      <div class="cmd-palette-body">
+        <div class="cmd-section" id="cmd-trending-section">
+          <div class="cmd-section-heading">Trending Searches</div>
+          <div class="cmd-chips-row">
+            <button class="cmd-chip" onclick="executeCommandPaletteQuery('Remote React')">Remote React</button>
+            <button class="cmd-chip" onclick="executeCommandPaletteQuery('AI & Machine Learning')">AI & Machine Learning</button>
+            <button class="cmd-chip" onclick="executeCommandPaletteQuery('GSoC 2026')">GSoC 2026</button>
+            <button class="cmd-chip" onclick="executeCommandPaletteQuery('Cybersecurity Hackathon')">Cybersecurity Hackathon</button>
+            <button class="cmd-chip" onclick="executeCommandPaletteQuery('Stipend ₹30,000+')">Stipend ₹30k+</button>
+          </div>
+        </div>
+
+        <div class="cmd-section">
+          <div class="cmd-section-heading" id="cmd-results-heading">Suggested by Role & Skill</div>
+          <div class="cmd-results-list" id="cmd-results-list">
+            <div class="cmd-result-item" tabindex="0" onclick="executeCommandPaletteQuery('Full Stack Developer')">
+              <span>💻 Full Stack Developer <small style="color:var(--text-muted);">(Engineering)</small></span>
+              <span class="badge-genuine-sm">Verified</span>
+            </div>
+            <div class="cmd-result-item" tabindex="0" onclick="executeCommandPaletteQuery('Data Science Intern')">
+              <span>📊 Data Science Intern <small style="color:var(--text-muted);">(AI / ML)</small></span>
+              <span class="badge-genuine-sm">Verified</span>
+            </div>
+            <div class="cmd-result-item" tabindex="0" onclick="executeCommandPaletteQuery('AI Defense Hackathon')">
+              <span>🏆 AI Defense Hackathon <small style="color:var(--text-muted);">(Prizes ₹2.5L)</small></span>
+              <span class="badge-genuine-sm">Verified</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cmd-palette-footer">
+        <span><kbd>↑</kbd> <kbd>↓</kbd> to navigate</span>
+        <span><kbd>↵</kbd> to select</span>
+        <span><kbd>esc</kbd> to dismiss</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- BACKDROP OVERLAY FOR SLIDE-OUT DRAWERS -->
+  <div class="drawer-overlay" id="drawer-overlay" onclick="closeAllDrawers()"></div>
+
+  <!-- MOBILE HAMBURGER SLIDE-OUT DRAWER (Below 1100px) -->
+  <aside class="mobile-drawer" id="mobile-nav-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Navigation Menu">
+    <div class="drawer-header">
+      <div class="brand-wrap">
+        <div class="brand-badge-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 28 28" fill="none">
+            <path d="M6 22V6" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M22 6V17" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M6 6L18 21.5L25.5 11" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="brand-wordmark">nextern</span>
+      </div>
+      <button class="drawer-close-btn" onclick="toggleMobileDrawer()" aria-label="Close navigation menu">✕</button>
+    </div>
+    <div class="drawer-content">
+      <div class="drawer-search">
+        <input type="text" placeholder="Search roles, hackathons..." oninput="handleNavSearch(this.value)" onkeydown="if(event.key==='Enter') executeDrawerSearch(this.value)">
+      </div>
+      <div class="drawer-nav-group">
+        <div class="drawer-heading">Opportunities</div>
+        <a href="/internships" class="drawer-link" onclick="routeMobileLink('/internships')">Internships</a>
+        <a href="/jobs" class="drawer-link" onclick="routeMobileLink('/jobs')">Jobs</a>
+        <a href="/hackathons" class="drawer-link" onclick="routeMobileLink('/hackathons')">Hackathons</a>
+        <a href="/competitions" class="drawer-link" onclick="routeMobileLink('/competitions')">Competitions</a>
+        <a href="/scholarships" class="drawer-link" onclick="routeMobileLink('/scholarships')">Scholarships</a>
+        <a href="/workshops" class="drawer-link" onclick="routeMobileLink('/workshops')">Workshops</a>
+        <a href="/mentorships" class="drawer-link" onclick="routeMobileLink('/mentorships')">Mentorships</a>
+        <a href="/courses" class="drawer-link" onclick="routeMobileLink('/courses')">Courses</a>
+        <a href="/companies" class="drawer-link" onclick="routeMobileLink('/companies')">All Companies</a>
+      </div>
+      <div class="drawer-nav-group">
+        <div class="drawer-heading">Safety & Tools</div>
+        <a href="/check" class="drawer-link" onclick="routeMobileLink('/check')">Check a Listing</a>
+        <a href="/scam-guide" class="drawer-link" onclick="routeMobileLink('/scam-guide')">Scam Defense Guide</a>
+        <a href="/compare" class="drawer-link" onclick="routeMobileLink('/compare')">Compare Listings</a>
+        <a href="/prep" class="drawer-link" onclick="routeMobileLink('/prep')">Interview Prep</a>
+        <a href="/tracker" class="drawer-link" onclick="routeMobileLink('/tracker')">Application Tracker</a>
+        <a href="/post" class="drawer-link" onclick="routeMobileLink('/post')">Post an Opportunity</a>
+      </div>
+      <div class="drawer-nav-group">
+        <div class="drawer-heading">Preferences</div>
+        <div class="drawer-row-controls">
+          <button class="drawer-action-btn" onclick="toggleTheme()">Toggle Theme (🌙/☀️)</button>
+          <button class="drawer-action-btn" onclick="toggleLanguage()">Language (EN/HI)</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- NOTIFICATION CENTER DRAWER -->
+  <aside class="notification-drawer" id="notification-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Notifications Center">
+    <div class="drawer-header">
+      <div class="drawer-title-wrap">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" /></svg>
+        <span>Notifications & Alerts</span>
+      </div>
+      <button class="drawer-close-btn" onclick="toggleNotificationDrawer()" aria-label="Close notifications">✕</button>
+    </div>
+    <div class="notification-list" id="notification-items-container">
+      <!-- Dynamic notifications inserted here -->
+    </div>
+  </aside>
+
+  <!-- =======================================================================
+       MAIN APPLICATION VIEWS (History API View Router Container)
+       ======================================================================= -->
+  <main id="app-main-content" class="main-content-layout">
+
+    <!-- -------------------------------------------------------------
+         1. DEDICATED HOME LANDING PAGE VIEW ( / )
+         ------------------------------------------------------------- -->
+        <!-- =======================================================================
+         1. DEDICATED NEXTERN HOME LANDING PAGE VIEW ( / )
+         Exact section order & spacing rhythm matching reference AttendHRM
+         ======================================================================= -->
+    <section id="view-home" class="app-view">
+      <!-- HERO: Film-poster layout with centered Neer, huge "IS IT REAL?" behind him, bottom-left copy, bottom-right CTAs -->
+      <section class="section-hero hero-poster" id="section-hero">
+        <div class="poster-grain" aria-hidden="true"></div>
+        <div class="poster-shell">
+          <div class="poster-text-left">
+            <h1 class="hero-display-headline hero-headline">
+              Know it's real before you apply.
+            </h1>
+            <p class="hero-lead-text">
+              Check an internship listing for upfront fees, unclear stipends and suspicious agencies.
+            </p>
+          </div>
+
+          <div class="poster-stage-wrap">
+            <div class="poster-bg-split" aria-hidden="true">
+              <span class="poster-bg-left">IS IT</span>
+              <span class="poster-bg-right">REAL?</span>
+            </div>
+            <div class="hero-detective-stage" id="hero-detective-stage">
+              <canvas id="hero-detective-canvas" aria-label="3D Detective Neer character"></canvas>
+            </div>
+          </div>
+
+          <div class="poster-actions-right">
+            <a href="/internships" class="btn-hero-primary" id="btn-hero-browse" onclick="routeLink(event, '/internships', true)">
+              Browse internships
+            </a>
+            <a href="/check" class="btn-hero-secondary-link" id="btn-hero-check-link" onclick="routeLink(event, '/check', true)">
+              Check a listing
+            </a>
+          </div>
+        </div>
+        <div class="poster-bottom-fade" aria-hidden="true"></div>
+      </section>
+
+      <!-- HOW CHECKING WORKS: 3 steps matching risk_engine.py -->
+      <section class="landing-how-section" id="section-how-it-works">
+        <div class="landing-container">
+          <h2 class="landing-section-title">How checking works</h2>
+          <div class="landing-steps-grid">
+            <article class="landing-step-card">
+              <div class="landing-step-num">1</div>
+              <h3 class="landing-step-title">Scans listing text</h3>
+              <p class="landing-step-desc">
+                Checks descriptions and recruiter messages for upfront fee or deposit demands, direct offers without interviews, and WhatsApp or Telegram-only contact.
+              </p>
+            </article>
+            <article class="landing-step-card">
+              <div class="landing-step-num">2</div>
+              <h3 class="landing-step-title">Checks domain and mail records</h3>
+              <p class="landing-step-desc">
+                Inspects the company website or email domain for lookalike spoofing, DNS resolution, SSL certificates, and WHOIS registration age.
+              </p>
+            </article>
+            <article class="landing-step-card">
+              <div class="landing-step-num">3</div>
+              <h3 class="landing-step-title">Explains each warning sign</h3>
+              <p class="landing-step-desc">
+                Combines weighted checks into a risk score and lists each matched reason, or notes when a domain or detail could not be verified.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- UP TO 4 REAL INTERNSHIP LISTINGS FROM PROJECT DATA (Hidden if none) -->
+      <section class="landing-listings-section" id="section-featured-internships" hidden>
+        <div class="landing-container">
+          <div class="landing-listings-header">
+            <h2 class="landing-section-title">Recent checked internships</h2>
+            <a href="/internships" class="landing-view-all-link" id="btn-view-all-internships" onclick="routeLink(event, '/internships', true)">
+              View all internships
+            </a>
+          </div>
+          <div class="landing-listings-grid" id="landing-internships-grid"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- -------------------------------------------------------------
+         2. MULTI-CATEGORY OPPORTUNITIES VIEW (/internships, /jobs, /hackathons, etc.)
+         ------------------------------------------------------------- -->
+    <section id="view-opportunities" class="app-view" style="display: none;">
+      <!-- Page Header with Dynamic Title & Active Type -->
+      <div class="opps-page-header">
+        <a href="/" class="opps-back-home-link" onclick="routeLink(event, '/')">&larr; Back to home</a>
+        <div class="header-breadcrumb">
+          <a href="/" onclick="routeLink(event, '/')">Home</a> &rsaquo; <span id="opps-breadcrumb-active">Internships</span>
+        </div>
+        <div class="header-title-row">
+          <div>
+            <h1 class="opps-main-title" id="opps-page-title">Explore Verified Internships</h1>
+            <p class="opps-main-subtitle" id="opps-page-subtitle">Showing verified opportunities with 0-100 fraud verification scores</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn-post-opp-sm" onclick="navigateTo('/post')">+ Post Listing</button>
+          </div>
+        </div>
+
+        <!-- Horizontal Type Filter Chips -->
+        <div class="category-chips-scroll" id="opps-type-chips">
+          <button class="cat-chip-btn active" data-type="all" onclick="selectTypeChip('all')">All Opportunities</button>
+          <button class="cat-chip-btn" data-type="internship" onclick="selectTypeChip('internship')">Internships (60)</button>
+          <button class="cat-chip-btn" data-type="job" onclick="selectTypeChip('job')">Jobs (40)</button>
+          <button class="cat-chip-btn" data-type="hackathon" onclick="selectTypeChip('hackathon')">Hackathons (30)</button>
+          <button class="cat-chip-btn" data-type="competition" onclick="selectTypeChip('competition')">Competitions (20)</button>
+          <button class="cat-chip-btn" data-type="scholarship" onclick="selectTypeChip('scholarship')">Scholarships (15)</button>
+          <button class="cat-chip-btn" data-type="workshop" onclick="selectTypeChip('workshop')">Workshops (15)</button>
+          <button class="cat-chip-btn" data-type="mentorship" onclick="selectTypeChip('mentorship')">Mentorships (10)</button>
+          <button class="cat-chip-btn" data-type="course" onclick="selectTypeChip('course')">Courses (10)</button>
+        </div>
+
+        <!-- Active Filter Pills Strip -->
+        <div class="applied-filter-strip" id="applied-filter-strip" style="display: none;">
+          <span class="applied-filter-label">Active Filters:</span>
+          <div class="applied-pills-list" id="applied-pills-list"></div>
+          <button class="btn-clear-all-filters" onclick="clearAllFilters()">Reset All</button>
+        </div>
+      </div>
+
+      <!-- Main Layout: Left Filter Panel + Listings Grid -->
+      <div class="opps-layout-container">
+        <!-- Left Collapsible Filter Panel -->
+        <aside class="opps-filter-sidebar" id="opps-filter-sidebar">
+          <div class="filter-panel-header">
+            <span class="filter-panel-title">Filters</span>
+            <button class="btn-reset-filters-link" onclick="clearAllFilters()">Reset</button>
+          </div>
+
+          <!-- Filter Group: Work Mode -->
+          <div class="filter-group">
+            <div class="filter-group-title">Work Mode</div>
+            <div class="filter-options-list">
+              <label class="filter-check-item">
+                <input type="radio" name="filter_mode" value="all" checked onchange="handleFilterChange('work_mode', 'all')">
+                <span>All Modes</span>
+              </label>
+              <label class="filter-check-item">
+                <input type="radio" name="filter_mode" value="Remote" onchange="handleFilterChange('work_mode', 'Remote')">
+                <span>Remote</span>
+              </label>
+              <label class="filter-check-item">
+                <input type="radio" name="filter_mode" value="Hybrid" onchange="handleFilterChange('work_mode', 'Hybrid')">
+                <span>Hybrid</span>
+              </label>
+              <label class="filter-check-item">
+                <input type="radio" name="filter_mode" value="On-site" onchange="handleFilterChange('work_mode', 'On-site')">
+                <span>On-site</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Filter Group: Domain / Category -->
+          <div class="filter-group">
+            <div class="filter-group-title">Domain / Track</div>
+            <select class="filter-select" id="filter-category-select" onchange="handleFilterChange('category', this.value)">
+              <option value="all">All Domains</option>
+              <option value="Engineering">Software & Engineering</option>
+              <option value="Data Science">Data Science & AI/ML</option>
+              <option value="Product">Product Management</option>
+              <option value="Design">UI/UX & Design</option>
+              <option value="Security">Cybersecurity</option>
+              <option value="Finance">Finance & Quant</option>
+              <option value="Marketing">Growth & Marketing</option>
+              <option value="Operations">Operations</option>
+            </select>
+          </div>
+
+          <!-- Filter Group: Fraud Risk Rating -->
+          <div class="filter-group">
+            <div class="filter-group-title">Fraud Risk Rating</div>
+            <div class="filter-options-list">
+              <label class="filter-check-item">
+                <input type="radio" name="filter_risk" value="all" checked onchange="handleFilterChange('risk_label', 'all')">
+                <span>All Scores</span>
+              </label>
+              <label class="filter-check-item">
+                <input type="radio" name="filter_risk" value="Likely Genuine" onchange="handleFilterChange('risk_label', 'Likely Genuine')">
+                <span class="risk-badge-text-green">Likely Genuine (&lt;30)</span>
+              </label>
+              <label class="filter-check-item">
+                <input type="radio" name="filter_risk" value="Needs Caution" onchange="handleFilterChange('risk_label', 'Needs Caution')">
+                <span class="risk-badge-text-amber">Needs Caution (30-59)</span>
+              </label>
+              <label class="filter-check-item">
+                <input type="radio" name="filter_risk" value="High Risk" onchange="handleFilterChange('risk_label', 'High Risk')">
+                <span class="risk-badge-text-red">High Risk (60+)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Filter Group: City Location -->
+          <div class="filter-group">
+            <div class="filter-group-title">City Location</div>
+            <select class="filter-select" id="filter-city-select" onchange="handleFilterChange('city', this.value)">
+              <option value="all">All Cities</option>
+              <option value="Bengaluru">Bengaluru</option>
+              <option value="Delhi">Delhi NCR</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Hyderabad">Hyderabad</option>
+              <option value="Pune">Pune</option>
+              <option value="Remote">Remote Only</option>
+            </select>
+          </div>
+
+          <!-- Filter Group: Min Stipend / Salary -->
+          <div class="filter-group">
+            <div class="filter-group-title">Min Stipend / Salary</div>
+            <select class="filter-select" id="filter-stipend-select" onchange="handleFilterChange('min_stipend', this.value)">
+              <option value="0">Any Amount</option>
+              <option value="10000">₹10,000+ / mo</option>
+              <option value="20000">₹20,000+ / mo</option>
+              <option value="30000">₹30,000+ / mo</option>
+              <option value="50000">₹50,000+ / mo</option>
+            </select>
+          </div>
+
+          <!-- Filter Group: Deadline Status -->
+          <div class="filter-group">
+            <div class="filter-group-title">Deadline Status</div>
+            <label class="filter-check-item">
+              <input type="checkbox" id="filter-show-closed" onchange="handleShowClosedChange(this.checked)">
+              <span>Show closed listings</span>
+            </label>
+          </div>
+        </aside>
+
+        <!-- Right Listings & Grid Container -->
+        <div class="opps-grid-column">
+          <!-- Control Bar (Results count, Sort, View Toggle) -->
+          <div class="opps-control-bar">
+            <div class="opps-results-count" id="opps-results-count">
+              Showing <strong>0</strong> opportunities
+            </div>
+
+            <div class="opps-controls-right">
+              <!-- Sort Dropdown -->
+              <div class="sort-select-wrap">
+                <label for="opps-sort-select" class="sort-label">Sort By:</label>
+                <select id="opps-sort-select" class="sort-select" onchange="handleSortChange(this.value)">
+                  <option value="latest">Latest Posted</option>
+                  <option value="deadline">Closing Soonest</option>
+                  <option value="stipend">Highest Stipend / Prize</option>
+                  <option value="risk_asc">Safest (Lowest Risk)</option>
+                  <option value="risk_desc">Highest Risk (Audit)</option>
+                </select>
+              </div>
+
+              <!-- Grid / List Toggle -->
+              <div class="view-toggle-btns">
+                <button class="view-toggle-btn active" id="btn-view-grid" onclick="setViewMode('grid')" title="Grid View" aria-label="Grid View">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" /></svg>
+                </button>
+                <button class="view-toggle-btn" id="btn-view-list" onclick="setViewMode('list')" title="List View" aria-label="List View">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cards Container (Grid / List) -->
+          <div class="cards-grid" id="opportunities-cards-container">
+            <!-- Dynamically populated type-specific cards -->
+          </div>
+
+          <!-- Empty State -->
+          <div class="empty-state-card" id="opps-empty-state" style="display: none;">
+            <div class="empty-icon-wrap">🔍</div>
+            <h3 class="empty-title">No opportunities found</h3>
+            <p class="empty-desc">Try clearing filters or searching with different keywords.</p>
+            <button class="btn-clear-all-filters" onclick="clearAllFilters()">Reset All Filters</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pagination Bar centered below the whole grid -->
+      <div class="pagination-bar" id="opps-pagination-bar" style="display: none;">
+        <button class="pagination-btn" id="btn-page-prev" onclick="changePage(-1)">&larr; Previous</button>
+        <span class="pagination-info" id="pagination-info-text">Page 1 of 10</span>
+        <button class="pagination-btn" id="btn-page-next" onclick="changePage(1)">Next &rarr;</button>
+      </div>
+
+      <!-- Mobile Sticky Filter Button -->
+      <button class="mobile-filter-floating-btn mobile-only" id="mobile-filter-toggle-btn" onclick="toggleMobileFilters()">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3c2.755 0 5.455.232 8.083.678.533.09.917.556.917 1.096v1.044a2.25 2.25 0 01-.659 1.591l-5.432 5.432a2.25 2.25 0 00-.659 1.591v2.927a2.25 2.25 0 01-1.244 2.013L9.75 21v-6.568a2.25 2.25 0 00-.659-1.591L3.659 7.409A2.25 2.25 0 013 5.818V4.774c0-.54.384-1.006.917-1.096A48.32 48.32 0 0112 3z" /></svg>
+        <span>Filters</span>
+      </button>
+    </section>
+
+
+    <!-- -------------------------------------------------------------
+         3. DEDICATED DETAIL PAGE VIEW (/opportunity/:type/:slug)
+         ------------------------------------------------------------- -->
+    <section id="view-detail" class="app-view" style="display: none;">
+      <!-- Detail Breadcrumbs -->
+      <div class="detail-breadcrumbs">
+        <a href="/" onclick="routeLink(event, '/')">Home</a> &rsaquo; 
+        <a href="/internships" id="detail-bread-type" onclick="routeLink(event, '/internships')">Internships</a> &rsaquo; 
+        <span id="detail-bread-title">Opportunity Details</span>
+      </div>
+
+      <!-- Detail Main Grid -->
+      <div class="detail-page-grid">
+        <!-- Left Content Column -->
+        <div class="detail-main-col">
+          <!-- Detail Hero Header Card -->
+          <div class="detail-header-card" id="detail-header-card">
+            <!-- Dynamic header populated in JS -->
+          </div>
+
+          <!-- Detail Navigation Tabs -->
+          <div class="detail-tabs-bar" id="detail-tabs-bar">
+            <button class="detail-tab-btn active" onclick="switchDetailTab('overview')">Details & Description</button>
+            <button class="detail-tab-btn" onclick="switchDetailTab('eligibility')">Eligibility & Criteria</button>
+            <button class="detail-tab-btn" onclick="switchDetailTab('timeline')">Timeline & Stages</button>
+            <button class="detail-tab-btn" onclick="switchDetailTab('reviews')">Senior Reviews (<span id="detail-tab-reviews-count">0</span>)</button>
+            <button class="detail-tab-btn" onclick="switchDetailTab('qa')">Community Q&A</button>
+            <button class="detail-tab-btn" onclick="switchDetailTab('fraud-report')">Risk Report & Proof</button>
+            <button class="detail-tab-btn" id="detail-tab-btn-hackathon" style="display: none;" onclick="switchDetailTab('hackathon')">Teams & Teammates</button>
+          </div>
+
+          <!-- Tab Content Panes -->
+          <div class="detail-tab-panes">
+            <!-- Pane 1: Overview -->
+            <div class="detail-pane active" id="pane-detail-overview">
+              <div class="pane-content-section" id="detail-overview-content"></div>
+              <div class="pane-content-section">
+                <h3 class="pane-section-title">Required Skills & Tools</h3>
+                <div class="skills-tags-wrap" id="detail-skills-tags"></div>
+              </div>
+            </div>
+
+            <!-- Pane 2: Eligibility -->
+            <div class="detail-pane" id="pane-detail-eligibility">
+              <div class="pane-content-section" id="detail-eligibility-content"></div>
+            </div>
+
+            <!-- Pane 3: Timeline -->
+            <div class="detail-pane" id="pane-detail-timeline">
+              <div class="pane-content-section" id="detail-timeline-content"></div>
+            </div>
+
+            <!-- Pane 4: Reviews -->
+            <div class="detail-pane" id="pane-detail-reviews">
+              <div class="reviews-pane-header">
+                <div>
+                  <h3 class="pane-section-title">Verified Senior Experiences</h3>
+                  <p class="pane-section-subtitle">Real feedback on stipend reliability, PPO conversions & work culture</p>
+                </div>
+                <button class="btn-primary-sm" onclick="openReviewModal()">+ Write Senior Review</button>
+              </div>
+              <div class="reviews-list-container" id="detail-reviews-container"></div>
+            </div>
+
+            <!-- Pane 5: Q&A -->
+            <div class="detail-pane" id="pane-detail-qa">
+              <div class="qa-pane-header">
+                <div>
+                  <h3 class="pane-section-title">Community Questions & Answers</h3>
+                  <p class="pane-section-subtitle">Ask questions answered by verified seniors and past participants</p>
+                </div>
+              </div>
+              <!-- Post Question Form -->
+              <div class="ask-question-box">
+                <input type="text" id="input-new-question" class="ask-input" placeholder="Ask a question about this listing (e.g. Can 3rd year students apply?)...">
+                <button class="btn-primary-sm" onclick="submitNewQuestion()">Post Question</button>
+              </div>
+              <div class="qa-threads-list" id="detail-qa-threads-container"></div>
+            </div>
+
+            <!-- Pane 6: Risk Report -->
+            <div class="detail-pane" id="pane-detail-fraud-report">
+              <div class="risk-report-card" id="detail-risk-report-card"></div>
+            </div>
+
+            <!-- Pane 7: Hackathon Extra (Teams & Teammates) -->
+            <div class="detail-pane" id="pane-detail-hackathon">
+              <div class="hackathon-tools-grid">
+                <!-- Team Registration Card -->
+                <div class="hackathon-tool-card">
+                  <h3 class="tool-card-title">Register Team for Hackathon</h3>
+                  <p class="tool-card-desc">Create a team and get a shareable invite code, or join an existing team.</p>
+                  <div class="tool-btn-row">
+                    <button class="btn-primary-sm" onclick="openHackathonTeamModal('create')">Create New Team</button>
+                    <button class="btn-secondary-sm" onclick="openHackathonTeamModal('join')">Join with Code</button>
+                  </div>
+                  <!-- Registered Teams for Hackathon -->
+                  <div class="registered-teams-list" id="hackathon-registered-teams-list"></div>
+                </div>
+
+                <!-- Teammate Matchmaker Board -->
+                <div class="hackathon-tool-card">
+                  <div class="tool-card-header">
+                    <h3 class="tool-card-title">Find Teammates Board</h3>
+                    <button class="btn-accent-sm" onclick="openTeammatePostModal()">+ Post Request</button>
+                  </div>
+                  <p class="tool-card-desc">Connect with students looking for engineers, designers, and domain leads.</p>
+                  <div class="teammate-posts-list" id="hackathon-teammates-board"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Similar Opportunities -->
+          <div class="similar-opps-section">
+            <h3 class="similar-section-title">Similar Opportunities You May Like</h3>
+            <div class="similar-opps-grid" id="detail-similar-opps-grid"></div>
+          </div>
+        </div>
+
+        <!-- Sticky Right-Hand Apply & Safety Card -->
+        <div class="detail-sticky-sidebar">
+          <div class="sticky-apply-card" id="sticky-apply-card">
+            <!-- Live Countdown Box -->
+            <div class="countdown-widget" id="detail-countdown-widget">
+              <div class="countdown-label">Registration Closes In</div>
+              <div class="countdown-digits" id="detail-countdown-digits">--d --h --m --s</div>
+            </div>
+
+            <!-- Quick Specs List -->
+            <div class="quick-specs-list" id="detail-quick-specs">
+              <!-- Dynamically populated -->
+            </div>
+
+            <!-- Primary Action Buttons -->
+            <div class="sticky-cta-buttons">
+              <button class="btn-apply-main" id="btn-detail-apply" onclick="triggerExternalApplyInterstitial()">
+                <span>Apply / Register Safely</span>
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" /></svg>
+              </button>
+
+              <button class="btn-add-tracker" id="btn-detail-tracker" onclick="addCurrentOppToTracker()">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 4.5v15m6-15v15m-10.875 0h15.75c.621 0 1.125-.504 1.125-1.125V5.625c0-.621-.504-1.125-1.125-1.125H4.125C3.504 4.5 3 5.004 3 5.625v12.75c0 .621.504 1.125 1.125 1.125z" /></svg>
+                <span>Add to My Tracker</span>
+              </button>
+
+              <button class="btn-prep-link" id="btn-detail-prep" onclick="prepareForCurrentOpportunity()">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" /></svg>
+                <span>Prepare for this Interview / Challenge</span>
+              </button>
+            </div>
+
+            <!-- Utility Action Row (Save, Share, Report, Appeal, PDF) -->
+            <div class="detail-utility-row">
+              <button class="util-btn" id="btn-detail-save" onclick="toggleSaveCurrentOpp()" title="Bookmark">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0z" /></svg>
+                <span id="label-save-btn">Save</span>
+              </button>
+
+              <button class="util-btn" onclick="shareCurrentOpp()" title="Share Link">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z" /></svg>
+                <span>Share</span>
+              </button>
+
+              <button class="util-btn" onclick="downloadCurrentOppPDF()" title="Download PDF Report">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg>
+                <span>PDF</span>
+              </button>
+
+              <button class="util-btn text-danger" onclick="openReportModal()" title="Report Scam">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" /></svg>
+                <span>Report</span>
+              </button>
+            </div>
+
+            <!-- Organizer Appeal Link for Flagged Listings -->
+            <div class="organizer-appeal-row" id="organizer-appeal-row" style="display: none;">
+              <span>Organizer of this listing?</span>
+              <a href="javascript:void(0)" onclick="openAppealModal()">Submit Verification Appeal</a>
+            </div>
+
+            <!-- Mini Company Trust Box -->
+            <div class="mini-company-box" id="detail-mini-company-box"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- -------------------------------------------------------------
+         4. COMPANIES DIRECTORY VIEW (/companies)
+         ------------------------------------------------------------- -->
+    <section id="view-companies" class="app-view" style="display: none;">
+      <div class="companies-header">
+        <h1 class="companies-title">Verified Companies & Organizers Directory</h1>
+        <p class="companies-subtitle">Explore 30 corporate organizers with verified institutional trust scores and complete red-flag histories</p>
+      </div>
+
+      <div class="companies-directory-grid" id="companies-directory-container">
+        <!-- Dynamically populated companies -->
+      </div>
+    </section>
+
+
+    <!-- -------------------------------------------------------------
+         5. COMPANY DETAIL TRUST PROFILE VIEW (/company/:slug)
+         ------------------------------------------------------------- -->
+    <section id="view-company-detail" class="app-view" style="display: none;">
+      <div class="company-detail-header" id="company-detail-header-card">
+        <!-- Dynamically populated company profile header -->
+      </div>
+
+      <div class="company-tabs-content">
+        <h3 class="section-title">All Opportunities by this Organizer</h3>
+        <div class="cards-grid" id="company-opportunities-container"></div>
+
+        <h3 class="section-title" style="margin-top: 2rem;">Senior Experiences & Peer Feedback</h3>
+        <div class="reviews-list-container" id="company-reviews-container"></div>
+      </div>
+    </section>
+
+
+    <!-- -------------------------------------------------------------
+         6. POST AN OPPORTUNITY FLOW (/post)
+         ------------------------------------------------------------- -->
+    <section id="view-post" class="app-view" style="display: none;">
+      <div class="post-opp-container">
+        <div class="post-opp-header">
+          <h1 class="post-title">Post an Opportunity on Nextern</h1>
+          <p class="post-subtitle">Publish internships, jobs, hackathons, or workshops. Automatic fraud scans evaluate listings upon submission.</p>
+        </div>
+
+        <form class="post-form-card" id="form-post-opportunity" onsubmit="handlePostOpportunity(event)">
+          <div class="form-row-2">
+            <div class="form-field">
+              <label class="form-label" for="post-type">Opportunity Type *</label>
+              <select id="post-type" class="form-input" onchange="handlePostTypeChange(this.value)" required>
+                <option value="internship">Internship</option>
+                <option value="job">Full-Time Job</option>
+                <option value="hackathon">Hackathon</option>
+                <option value="competition">Competition / Contest</option>
+                <option value="scholarship">Scholarship / Grant</option>
+                <option value="workshop">Workshop / Webinar</option>
+                <option value="mentorship">1:1 Mentorship</option>
+                <option value="course">Course & Certification</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="post-title">Title / Role Name *</label>
+              <input type="text" id="post-title" class="form-input" placeholder="e.g. Cloud Infrastructure Intern" required>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-field">
+              <label class="form-label" for="post-company">Organizer / Company Name *</label>
+              <input type="text" id="post-company" class="form-input" placeholder="e.g. ApexBytes Technologies" required>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="post-category">Domain / Industry *</label>
+              <select id="post-category" class="form-input" required>
+                <option value="Engineering">Software & Engineering</option>
+                <option value="Data Science">Data Science & AI/ML</option>
+                <option value="Product">Product Management</option>
+                <option value="Design">UI/UX & Design</option>
+                <option value="Security">Cybersecurity</option>
+                <option value="Finance">Finance & Quant</option>
+                <option value="Marketing">Growth & Marketing</option>
+                <option value="Operations">Operations</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row-3">
+            <div class="form-field">
+              <label class="form-label" for="post-work-mode">Work Mode *</label>
+              <select id="post-work-mode" class="form-input">
+                <option value="Remote">Remote</option>
+                <option value="Hybrid">Hybrid</option>
+                <option value="On-site">On-site</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="post-city">City Location</label>
+              <input type="text" id="post-city" class="form-input" placeholder="e.g. Bengaluru">
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="post-deadline">Application Deadline</label>
+              <input type="date" id="post-deadline" class="form-input">
+            </div>
+          </div>
+
+          <!-- Dynamic Type-Specific Fields Container -->
+          <div class="dynamic-type-fields-box" id="dynamic-post-fields">
+            <!-- Populated via JS depending on post-type -->
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="post-description">Detailed Description & Responsibilities *</label>
+            <textarea id="post-description" class="form-textarea" rows="5" placeholder="Detail deliverables, project scope, qualifications, and learning outcomes..." required></textarea>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-field">
+              <label class="form-label" for="post-contact-email">Official Recruiter Email *</label>
+              <input type="email" id="post-contact-email" class="form-input" placeholder="e.g. careers@apexbytes.com" required>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="post-website">Official Website Domain</label>
+              <input type="url" id="post-website" class="form-input" placeholder="https://apexbytes.com">
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="post-apply-url">Application / Registration URL *</label>
+            <input type="url" id="post-apply-url" class="form-input" placeholder="https://apexbytes.com/careers/apply" required>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="post-skills">Skills Required (Comma separated)</label>
+            <input type="text" id="post-skills" class="form-input" placeholder="Python, Docker, Kubernetes, Linux">
+          </div>
+
+          <!-- Pre-Submission Live Risk Assessment Card -->
+          <div class="pre-submit-risk-preview" id="post-risk-preview" style="display: none;">
+            <div class="preview-header">Automated Fraud Pre-Assessment</div>
+            <div class="preview-body" id="post-risk-preview-body"></div>
+          </div>
+
+          <div class="post-btn-row">
+            <button type="button" class="btn-secondary" onclick="previewPostRisk()">Scan Fraud Score</button>
+            <button type="submit" class="btn-primary" id="btn-submit-post">Publish Opportunity</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+
+    <!-- -------------------------------------------------------------
+         7. CHECK A LISTING / MAIN VERIFICATION WORKSPACE (/check)
+         ------------------------------------------------------------- -->
+    <section id="view-check" class="app-view check-workspace" style="display: none;">
+      <div class="check-shell">
+        <a href="/" class="opps-back-home-link" onclick="routeLink(event, '/')">&larr; Back to home</a>
+
+        <div class="check-hero-header">
+          <h1 class="check-title" id="check-page-title">Check an internship or job offer</h1>
+          <p class="check-subtitle" id="check-page-subtitle">Paste a recruiter message, email, or offer letter to inspect warning signs and domain records.</p>
+        </div>
+
+        <div class="check-main-card">
+          <div class="check-tabs" role="tablist" aria-label="Check input type">
+            <button type="button" class="check-tab-btn active" role="tab" aria-selected="true" data-check-tab="message" onclick="switchCheckTab('message')">Message</button>
+            <button type="button" class="check-tab-btn" role="tab" aria-selected="false" data-check-tab="screenshot" onclick="switchCheckTab('screenshot')">Screenshot</button>
+            <button type="button" class="check-tab-btn" role="tab" aria-selected="false" data-check-tab="pdf" onclick="switchCheckTab('pdf')">PDF</button>
+            <button type="button" class="check-tab-btn" role="tab" aria-selected="false" data-check-tab="link" onclick="switchCheckTab('link')">Link / Email</button>
+          </div>
+
+          <div class="check-tab-panel" id="check-panel-message">
+            <label for="check-paste-input" class="check-input-label" id="check-input-label">Paste the offer letter or recruiter message</label>
+            <textarea id="check-paste-input" class="check-textarea check-textarea-lg" rows="7" placeholder="Paste the WhatsApp, Telegram, or email message here. Sensitive Aadhaar, bank, and phone details are masked automatically in the report."></textarea>
+            <div class="check-actions-row">
+              <button type="button" class="check-btn-primary" id="btn-check-offer" onclick="scanPastedText()">Check this offer</button>
+              <button type="button" class="check-btn-secondary" id="btn-try-example-scam" onclick="loadExampleOffer('scam')">Try an example (scam)</button>
+              <button type="button" class="check-btn-secondary" id="btn-try-example-official" onclick="loadExampleOffer('official')">Try an example (official)</button>
+            </div>
+          </div>
+
+          <div class="check-tab-panel" id="check-panel-coming" style="display: none;">
+            <p class="check-coming-note" id="check-coming-note">Screenshot, PDF, and Link/Email checks will be enabled in the next step after you review Message checking.</p>
+          </div>
+
+          <div class="check-report-box" id="scan-results-box" style="display: none;" aria-live="polite"></div>
+        </div>
+
+        <div class="check-guides-grid">
+          <section class="check-guide-card" aria-labelledby="guide-questions-title">
+            <h2 class="check-guide-title" id="guide-questions-title">Questions to ask the recruiter</h2>
+            <div class="check-guide-cols">
+              <div>
+                <h3 class="check-guide-sub">English</h3>
+                <ul class="check-guide-list">
+                  <li>What is your official company email address and corporate website?</li>
+                  <li>Is there any registration, training, security, or laptop fee at any stage?</li>
+                  <li>Will there be a technical or HR interview before an offer letter is issued?</li>
+                  <li>What is the fixed monthly stipend or CTC and written duration?</li>
+                  <li>Can I verify this opening on your company's official careers page?</li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="check-guide-sub">हिन्दी</h3>
+                <ul class="check-guide-list">
+                  <li>आपका आधिकारिक कंपनी ईमेल और वेबसाइट क्या है?</li>
+                  <li>क्या किसी भी चरण में रजिस्ट्रेशन, ट्रेनिंग, सुरक्षा या लैपटॉप शुल्क लिया जाएगा?</li>
+                  <li>क्या ऑफ़र लेटर जारी करने से पहले तकनीकी या एचआर इंटरव्यू होगा?</li>
+                  <li>निश्चित मासिक वज़ीफ़ा या वेतन और अवधि लिखित में क्या है?</li>
+                  <li>क्या मैं इस पद को आपकी कंपनी के आधिकारिक करियर पेज पर देख सकता हूँ?</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section class="check-guide-card check-emergency-card" aria-labelledby="guide-paid-title">
+            <h2 class="check-guide-title" id="guide-paid-title">I already paid</h2>
+            <p class="check-guide-lead" id="guide-paid-lead">If you already transferred money or shared banking details, act immediately:</p>
+            <ul class="check-guide-list">
+              <li><strong>Call National Cybercrime Helpline: 1930</strong> (24x7 toll-free in India) to request an urgent freeze on the recipient account.</li>
+              <li><strong>File an online complaint:</strong> <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer">cybercrime.gov.in</a> under Financial Fraud.</li>
+              <li>Contact your bank or UPI app immediately to report the transaction and block your card or UPI PIN if compromised.</li>
+              <li>Save screenshots of the chat, payment UTR/reference number, UPI ID, and phone numbers as evidence.</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- -------------------------------------------------------------
+         8. INTERVIEW PREP HUB & HACKATHON STRATEGY (/prep)
+         ------------------------------------------------------------- -->
+    <section id="view-prep" class="app-view" style="display: none;">
+      <div class="prep-hero-header">
+        <h1 class="prep-title">Interview Prep & Hackathon Strategy Hub</h1>
+        <p class="prep-subtitle">152 vetted questions across 7 tracks, AI mock interview scoring, 7-day study plans, and pitch templates</p>
+      </div>
+
+      <!-- Prep Navigation Bar -->
+      <div class="prep-nav-tabs">
+        <button class="prep-tab-btn active" onclick="switchPrepSubTab('questions')">Question Bank (152)</button>
+        <button class="prep-tab-btn" onclick="switchPrepSubTab('mock')">Interactive Mock Interview</button>
+        <button class="prep-tab-btn" onclick="switchPrepSubTab('plan')">7-Day Prep Plan</button>
+        <button class="prep-tab-btn" onclick="switchPrepSubTab('hackathon-prep')">Hackathon Strategy Guide</button>
+      </div>
+
+      <!-- Sub-Tab 1: Question Bank -->
+      <div class="prep-pane active" id="pane-prep-questions">
+        <!-- Track Chips -->
+        <div class="prep-track-chips" id="prep-track-chips">
+          <button class="track-chip active" onclick="filterPrepTrack('all', this)">All Tracks</button>
+          <button class="track-chip" onclick="filterPrepTrack('Software', this)">Software</button>
+          <button class="track-chip" onclick="filterPrepTrack('Frontend', this)">Frontend</button>
+          <button class="track-chip" onclick="filterPrepTrack('Backend', this)">Backend</button>
+          <button class="track-chip" onclick="filterPrepTrack('AI/ML', this)">AI / ML</button>
+          <button class="track-chip" onclick="filterPrepTrack('Data Engineering', this)">Data Engineering</button>
+          <button class="track-chip" onclick="filterPrepTrack('Cybersecurity', this)">Cybersecurity</button>
+          <button class="track-chip" onclick="filterPrepTrack('Product', this)">Product & Design</button>
+        </div>
+
+        <div class="prep-questions-grid" id="prep-questions-container">
+          <!-- Dynamically populated 152 questions -->
+        </div>
+      </div>
+
+      <!-- Sub-Tab 2: Mock Interview Evaluator -->
+      <div class="prep-pane" id="pane-prep-mock" style="display: none;">
+        <div class="mock-interview-card">
+          <div class="mock-header">
+            <div>
+              <div class="mock-track-pill" id="mock-track-display">Software Engineering &bull; Medium</div>
+              <h2 class="mock-question-title" id="mock-question-text">How does Python handle memory management and cyclic garbage collection?</h2>
+            </div>
+            <button class="btn-secondary-sm" onclick="fetchNextMockQuestion()">Next Question &rarr;</button>
+          </div>
+
+          <div class="mock-timer-strip">
+            <span class="timer-icon">⏱️</span>
+            <span class="timer-text" id="mock-timer-display">01:30 Remaining</span>
+          </div>
+
+          <textarea id="mock-answer-input" class="mock-answer-textarea" rows="6" placeholder="Structure your technical answer here. Mention core concepts, trade-offs, and examples..."></textarea>
+
+          <div class="mock-action-row">
+            <button class="btn-primary" onclick="submitMockAnswer()">Evaluate Technical Answer</button>
+            <button class="btn-secondary" onclick="toggleVoiceSpeech()">🎙️ Speak Answer</button>
+          </div>
+
+          <div class="mock-feedback-card" id="mock-feedback-box" style="display: none;"></div>
+        </div>
+      </div>
+
+      <!-- Sub-Tab 3: 7-Day Plan Generator -->
+      <div class="prep-pane" id="pane-prep-plan" style="display: none;">
+        <div class="plan-generator-card">
+          <h2 class="plan-card-title">Generate Personalized 7-Day Study Schedule</h2>
+          <div class="form-row-2">
+            <div class="form-field">
+              <label class="form-label" for="plan-role">Target Role</label>
+              <input type="text" id="plan-role" class="form-input" value="Backend & Distributed Systems">
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="plan-date">Interview Date</label>
+              <input type="date" id="plan-date" class="form-input">
+            </div>
+          </div>
+          <button class="btn-primary" onclick="generatePrepPlan()">Build 7-Day Plan</button>
+
+          <div class="plan-schedule-display" id="plan-schedule-container" style="display: none;"></div>
+        </div>
+      </div>
+
+      <!-- Sub-Tab 4: Hackathon Strategy Guide -->
+      <div class="prep-pane" id="pane-prep-hackathon-prep" style="display: none;">
+        <div class="hackathon-strategy-grid">
+          <div class="strategy-card">
+            <h3 class="strategy-title">1. Problem Statement Deconstruction</h3>
+            <p class="strategy-desc">Learn how top teams pick the most feasible problem statement within the first 2 hours. Focus on real end-user utility over overly ambitious vaporware.</p>
+          </div>
+          <div class="strategy-card">
+            <h3 class="strategy-title">2. 24-Hour Execution Blueprint</h3>
+            <p class="strategy-desc">Hour 0-4: Wireframe & DB Schema. Hour 4-14: Core API & Frontend integration. Hour 14-20: Edge cases & fraud defense. Hour 20-24: Pitch recording.</p>
+          </div>
+          <div class="strategy-card">
+            <h3 class="strategy-title">3. The 3-Minute Pitch Framework</h3>
+            <p class="strategy-desc">Slide 1: Real Student Pain (30s). Slide 2: Live Demo of Working Solution (90s). Slide 3: Technical Architecture & Fraud Rules (30s). Slide 4: Impact (30s).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- -------------------------------------------------------------
+         9. APPLICATION KANBAN TRACKER (/tracker)
+         ------------------------------------------------------------- -->
+    <section id="view-tracker" class="app-view" style="display: none;">
+      <div class="tracker-header">
+        <div>
+          <h1 class="tracker-title">Application Kanban Tracker</h1>
+          <p class="tracker-subtitle">Monitor application stages, interview rounds, and offer updates</p>
+        </div>
+        <button class="btn-primary" onclick="openAddTrackerModal()">+ Add Application</button>
+      </div>
+
+      <div class="kanban-board-container" id="kanban-board-container">
+        <!-- Columns: Saved, Applied, Interview, Offer, Rejected -->
+        <div class="kanban-col" data-status="Saved">
+          <div class="kanban-col-header">
+            <span class="col-title">Saved</span>
+            <span class="col-count" id="count-col-Saved">0</span>
+          </div>
+          <div class="kanban-cards-list" id="col-list-Saved">
+              <div class="empty-state-card kanban-empty-hint" style="padding: 16px; margin: 8px 0; border: none; box-shadow: none;">
+                <img src="/static/illustrations/empty_state_tracker.svg" alt="Student with tracking clipboard" style="max-width: 120px; margin-bottom: 6px;">
+                <div style="font-size: 11px; color: var(--text-muted);">No saved applications yet. Click '+ Add Application' to log your progress!</div>
+              </div>
+            </div>
+        </div>
+
+        <div class="kanban-col" data-status="Applied">
+          <div class="kanban-col-header">
+            <span class="col-title">Applied</span>
+            <span class="col-count" id="count-col-Applied">0</span>
+          </div>
+          <div class="kanban-cards-list" id="col-list-Applied"></div>
+        </div>
+
+        <div class="kanban-col" data-status="Interview">
+          <div class="kanban-col-header">
+            <span class="col-title">Interviewing</span>
+            <span class="col-count" id="count-col-Interview">0</span>
+          </div>
+          <div class="kanban-cards-list" id="col-list-Interview"></div>
+        </div>
+
+        <div class="kanban-col" data-status="Offer">
+          <div class="kanban-col-header">
+            <span class="col-title">Offers Received</span>
+            <span class="col-count" id="count-col-Offer">0</span>
+          </div>
+          <div class="kanban-cards-list" id="col-list-Offer"></div>
+        </div>
+
+        <div class="kanban-col" data-status="Rejected">
+          <div class="kanban-col-header">
+            <span class="col-title">Archived / Rejected</span>
+            <span class="col-count" id="count-col-Rejected">0</span>
+          </div>
+          <div class="kanban-cards-list" id="col-list-Rejected"></div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- -------------------------------------------------------------
+         10. MODERATION QUEUE & ADMIN ANALYTICS (/moderation)
+         ------------------------------------------------------------- -->
+    <section id="view-moderation" class="app-view" style="display: none;">
+      <div class="mod-header">
+        <h1 class="mod-title">Moderator Queue & Fraud Intelligence Desk</h1>
+        <p class="mod-subtitle">Approve scam alerts, review organizer appeals, ban malicious domains, and inspect platform analytics</p>
+      </div>
+
+      <!-- Mod Tabs -->
+      <div class="mod-nav-tabs">
+        <button class="mod-tab-btn active" onclick="switchModTab('reports')">Pending Scam Reports (<span id="mod-reports-count">0</span>)</button>
+        <button class="mod-tab-btn" onclick="switchModTab('appeals')">Organizer Appeals (<span id="mod-appeals-count">0</span>)</button>
+        <button class="mod-tab-btn" onclick="switchModTab('analytics')">Platform Analytics</button>
+        <button class="mod-tab-btn" onclick="switchModTab('audit')">Audit Trail Log</button>
+      </div>
+
+      <!-- Mod Pane 1: Reports -->
+      <div class="mod-pane active" id="pane-mod-reports">
+        <div class="mod-items-list" id="mod-reports-list-container"></div>
+      </div>
+
+      <!-- Mod Pane 2: Appeals -->
+      <div class="mod-pane" id="pane-mod-appeals" style="display: none;">
+        <div class="mod-items-list" id="mod-appeals-list-container"></div>
+      </div>
+
+      <!-- Mod Pane 3: Analytics -->
+      <div class="mod-pane" id="pane-mod-analytics" style="display: none;">
+        <div class="analytics-grid" id="mod-analytics-container"></div>
+      </div>
+
+      <!-- Mod Pane 4: Audit Trail -->
+      <div class="mod-pane" id="pane-mod-audit" style="display: none;">
+        <div class="audit-trail-list" id="mod-audit-log-container"></div>
+      </div>
+    </section>
+
+
+    <!-- -------------------------------------------------------------
+         11. USER PROFILE VIEW (/profile)
+         ------------------------------------------------------------- -->
+    <section id="view-profile" class="app-view" style="display: none;">
+      <div class="profile-page-card">
+        <h1 class="profile-title">Student Profile & Verification</h1>
+        <div class="form-row-2">
+          <div class="form-field">
+            <label class="form-label" for="profile-name-input">Full Name</label>
+            <input type="text" id="profile-name-input" class="form-input">
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="profile-email-input">College Email</label>
+            <input type="email" id="profile-email-input" class="form-input" disabled>
+          </div>
+        </div>
+
+        <div class="form-row-3">
+          <div class="form-field">
+            <label class="form-label" for="profile-college-input">College / Institute</label>
+            <input type="text" id="profile-college-input" class="form-input" value="Northfield Institute of Technology">
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="profile-branch-input">Branch</label>
+            <input type="text" id="profile-branch-input" class="form-input" value="Computer Science">
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="profile-batch-input">Graduation Batch</label>
+            <input type="text" id="profile-batch-input" class="form-input" value="2026">
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="profile-skills-input">Technical Skills (Comma separated)</label>
+          <input type="text" id="profile-skills-input" class="form-input" value="Python, FastAPI, React, Docker, SQL">
+        </div>
+
+        <button class="btn-primary" onclick="saveUserProfile()">Save Profile Changes</button>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------
+         11B. USER AREA (/dashboard, /profile, /settings)
+         ------------------------------------------------------------- -->
+    <section id="view-user-area" class="app-view" style="display: none;">
+      <div class="user-area-shell">
+        <div class="user-area-header">
+          <div>
+            <a href="/" class="back-home-link" onclick="routeLink(event, '/')">&larr; Back to home</a>
+            <h1 class="user-area-title" id="user-area-heading">Account Dashboard</h1>
+            <p class="user-area-subtitle" id="user-area-subheading">Manage your saved listings, applications, check history, profile, and settings.</p>
+          </div>
+          <div class="user-area-tabs" role="tablist" aria-label="Account sections">
+            <button type="button" class="user-area-tab active" data-tab="dashboard" onclick="routeLink(event, '/dashboard')">Dashboard</button>
+            <button type="button" class="user-area-tab" data-tab="profile" onclick="routeLink(event, '/profile')">Profile</button>
+            <button type="button" class="user-area-tab" data-tab="settings" onclick="routeLink(event, '/settings')">Settings</button>
+          </div>
+        </div>
+
+        <!-- TAB: DASHBOARD -->
+        <div class="user-area-pane" id="pane-ua-dashboard">
+          <div class="ua-grid-2">
+            <div class="ua-card">
+              <h2 class="ua-card-title">Saved Listings</h2>
+              <div id="ua-saved-list" class="ua-list"><p class="ua-muted">Loading saved listings...</p></div>
+            </div>
+            <div class="ua-card">
+              <h2 class="ua-card-title">Upcoming Deadlines</h2>
+              <div id="ua-deadlines-list" class="ua-list"><p class="ua-muted">Loading deadlines...</p></div>
+            </div>
+          </div>
+          <div class="ua-grid-2" style="margin-top: 1.25rem;">
+            <div class="ua-card">
+              <h2 class="ua-card-title">Applications</h2>
+              <div id="ua-applications-list" class="ua-list"><p class="ua-muted">Loading applications...</p></div>
+            </div>
+            <div class="ua-card">
+              <h2 class="ua-card-title">Check History</h2>
+              <div id="ua-check-history-list" class="ua-list"><p class="ua-muted">Loading check history...</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: PROFILE -->
+        <div class="user-area-pane" id="pane-ua-profile" style="display: none;">
+          <form class="ua-card" id="ua-profile-form" onsubmit="submitUserAreaProfile(event)">
+            <h2 class="ua-card-title">Student / Recruiter Profile</h2>
+            <div class="form-row-2">
+              <div class="form-field">
+                <label class="form-label" for="ua-full-name">Full name</label>
+                <input type="text" id="ua-full-name" class="form-input" required>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="ua-email">Email</label>
+                <input type="email" id="ua-email" class="form-input" disabled>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-field">
+                <label class="form-label" for="ua-college">College / Institute</label>
+                <input type="text" id="ua-college" class="form-input" placeholder="e.g. Delhi Technological University">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="ua-course">Course / Degree</label>
+                <input type="text" id="ua-course" class="form-input" placeholder="e.g. B.Tech Computer Science">
+              </div>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="ua-skills">Skills (comma separated)</label>
+              <input type="text" id="ua-skills" class="form-input" placeholder="Python, SQL, React, Data Analysis">
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="ua-resume-url">Resume Link (URL)</label>
+              <input type="url" id="ua-resume-url" class="form-input" placeholder="https://drive.google.com/...">
+            </div>
+            <div class="ua-actions-row">
+              <button type="submit" class="btn-primary" id="btn-ua-save-profile">Save profile</button>
+              <span id="ua-profile-status" class="ua-status-text" aria-live="polite"></span>
+            </div>
+          </form>
+        </div>
+
+        <!-- TAB: SETTINGS -->
+        <div class="user-area-pane" id="pane-ua-settings" style="display: none;">
+          <div class="ua-grid-2">
+            <form class="ua-card" id="ua-password-form" onsubmit="submitChangePassword(event)">
+              <h2 class="ua-card-title">Change Password</h2>
+              <div class="form-field">
+                <label class="form-label" for="ua-current-pw">Current password</label>
+                <input type="password" id="ua-current-pw" class="form-input" required>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="ua-new-pw">New password (min 8 chars)</label>
+                <input type="password" id="ua-new-pw" class="form-input" minlength="8" required>
+              </div>
+              <div class="ua-actions-row">
+                <button type="submit" class="btn-primary" id="btn-ua-change-pw">Update password</button>
+                <span id="ua-pw-status" class="ua-status-text" aria-live="polite"></span>
+              </div>
+            </form>
+
+            <div class="ua-card">
+              <h2 class="ua-card-title">Preferences &amp; Notifications</h2>
+              <div class="ua-pref-row">
+                <span>Colour theme</span>
+                <button type="button" class="nav-pref-btn" onclick="toggleTheme()" id="ua-theme-btn">Toggle theme</button>
+              </div>
+              <div class="ua-pref-row">
+                <span>Language (English / हिन्दी)</span>
+                <button type="button" class="nav-pref-btn" onclick="toggleLanguage()" id="ua-lang-btn">Switch language</button>
+              </div>
+              <label class="ua-check-row">
+                <input type="checkbox" id="ua-notify-email" onchange="saveNotificationPrefs()">
+                <span>Email alerts for listing check updates</span>
+              </label>
+              <label class="ua-check-row">
+                <input type="checkbox" id="ua-notify-deadlines" onchange="saveNotificationPrefs()">
+                <span>Deadline reminders for saved listings</span>
+              </label>
+              <span id="ua-prefs-status" class="ua-status-text" aria-live="polite"></span>
+
+              <hr class="ua-divider">
+              <h3 class="ua-danger-title">Delete Account</h3>
+              <p class="ua-muted" style="margin-bottom: 0.75rem;">Permanently remove your account, saved items, and applications.</p>
+              <button type="button" class="btn-danger-outline" id="btn-ua-delete-account" onclick="confirmDeleteAccount()">Delete my account</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------
+         11C. ADMIN REVIEW DESK (/admin)
+         ------------------------------------------------------------- -->
+    <section id="view-admin" class="app-view" style="display: none;">
+      <div class="user-area-shell">
+        <div class="user-area-header">
+          <div>
+            <a href="/" class="back-home-link" onclick="routeLink(event, '/')">&larr; Back to home</a>
+            <h1 class="user-area-title">Admin Review Queue</h1>
+            <p class="user-area-subtitle">Recruiter submissions stay hidden until approved. Every approval or rejection is recorded with reviewer identity.</p>
+          </div>
+        </div>
+        <div id="admin-guard-msg" class="ua-card" style="display: none;"></div>
+        <div id="admin-review-content">
+          <div class="ua-card" style="margin-bottom: 1.25rem;">
+            <h2 class="ua-card-title">Pending Recruiter Listings (<span id="admin-pending-count">0</span>)</h2>
+            <div id="admin-pending-list" class="ua-list"><p class="ua-muted">Loading pending listings...</p></div>
+          </div>
+          <div class="ua-card">
+            <h2 class="ua-card-title">Pending Scam Reports (<span id="admin-reports-count">0</span>)</h2>
+            <div id="admin-reports-list" class="ua-list"><p class="ua-muted">Loading scam reports...</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------
+         11D. SITE ESSENTIALS (/about, /contact, /help, /privacy, /terms, /scam-disclaimer)
+         ------------------------------------------------------------- -->
+    <section id="view-essentials" class="app-view" style="display: none;">
+      <div class="user-area-shell">
+        <a href="/" class="back-home-link" onclick="routeLink(event, '/')">&larr; Back to home</a>
+        <article class="essentials-card" id="essentials-article"></article>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------
+         11E. 404 NOT FOUND VIEW
+         ------------------------------------------------------------- -->
+    <section id="view-404" class="app-view" style="display: none;">
+      <div class="user-area-shell">
+        <div class="essentials-card" style="text-align: center; padding: 3rem 1.5rem;">
+          <h1 class="user-area-title">404 — Page not found</h1>
+          <p class="user-area-subtitle" style="margin: 0.75rem auto 1.5rem; max-width: 460px;">The page you requested does not exist or may have moved.</p>
+          <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
+            <a href="/" class="btn-primary" onclick="routeLink(event, '/')">Back to home</a>
+            <a href="/check" class="nav-pref-btn" onclick="routeLink(event, '/check', true)">Check a listing</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- -------------------------------------------------------------
+         12. SAVED OPPORTUNITIES VIEW (/saved)
+         ------------------------------------------------------------- -->
+    <section id="view-saved" class="app-view" style="display: none;">
+      <div class="opps-page-header">
+        <h1 class="opps-main-title">Saved Opportunities</h1>
+        <p class="opps-main-subtitle">Bookmarked listings you want to revisit and apply to</p>
+      </div>
+      <div class="cards-grid" id="saved-opportunities-container">
+        <div class="empty-state-card" id="saved-empty-state">
+          <img src="/static/illustrations/empty_state_saved.svg" alt="Student looking at empty saved bookmark folder" width="260" height="190" loading="lazy">
+          <h3 class="empty-state-title">No Saved Opportunities Yet</h3>
+          <p class="empty-state-desc">Bookmark verified internships, jobs, and hackathons to track them here.</p>
+          <a href="/internships" class="btn-pill" onclick="routeLink(event, '/internships')">Explore Internships</a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- -------------------------------------------------------------
+         13. SIDE-BY-SIDE COMPARE VIEW (/compare)
+         ------------------------------------------------------------- -->
+    <section id="view-compare" class="app-view" style="display: none;">
+      <div class="opps-page-header">
+        <h1 class="opps-main-title">Compare Opportunities Side-by-Side</h1>
+        <p class="opps-main-subtitle">Evaluate up to 3 listings by fraud score, stipend, required skills, and senior feedback</p>
+      </div>
+      <div class="compare-table-container" id="compare-table-container"></div>
+    </section>
+
+
+    <!-- -------------------------------------------------------------
+         14. SCAM GUIDE VIEW (/scam-guide)
+         ------------------------------------------------------------- -->
+    <section id="view-scam-guide" class="app-view" style="display: none;">
+      <div class="guide-hero-header">
+        <h1 class="guide-title">The Student Defense Guide Against Internship Scams</h1>
+        <p class="guide-subtitle">A field manual on spotting fee-based fraud, Telegram recruiter traps, and domain spoofing</p>
+      </div>
+      <div class="guide-content-cards">
+        <div class="guide-card">
+          <h2 class="guide-card-title">1. The "Security Deposit" / Laptop Courier Scam</h2>
+          <p class="guide-card-text">
+            Recruiter messages on WhatsApp claiming you are selected for a ₹25,000/mo remote role without an interview, but demands ₹2,500 for "laptop dispatch" or "gate pass deposit". Real employers <strong>NEVER</strong> charge for company equipment.
+          </p>
+        </div>
+        <div class="guide-card">
+          <h2 class="guide-card-title">2. Offer Letter Confirmation & Training Fees</h2>
+          <p class="guide-card-text">
+            You receive a PDF with stolen corporate logos (InfiNet Systems, Apex Global, CloudScale) demanding ₹1,999 to "confirm your appointment slot" or "reserve your training batch". Legitimate corporations never sell employment slots.
+          </p>
+        </div>
+        <div class="guide-card">
+          <h2 class="guide-card-title">3. Look-Alike & Spoofed Domains</h2>
+          <p class="guide-card-text">
+            Scammers register domains like <code>apex-careers-portal.xyz</code> or <code>infinet-internships-2026.online</code> registered just 3 days ago. Nextern's WHOIS engine checks domain age automatically.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- =======================================================================
+       GLOBAL MODALS & INTERSTITIALS
+       ======================================================================= -->
+
+  <!-- 1. EXTERNAL APPLY SAFETY INTERSTITIAL MODAL ("Before You Apply") -->
+  <div class="modal-backdrop" id="modal-apply-interstitial" style="display: none;">
+    <div class="modal-card modal-safety-card">
+      <div class="modal-header">
+        <div class="modal-header-title-wrap">
+          <span class="safety-shield-icon">🛡️</span>
+          <div>
+            <h3 class="modal-title">Before You Apply: Safety Verification</h3>
+            <p class="modal-subtitle">Nextern Student Fraud Defense Inspection</p>
+          </div>
+        </div>
+        <button class="modal-close-btn" onclick="closeSafetyInterstitial()">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Listing Risk Badge Strip -->
+        <div class="safety-risk-strip" id="interstitial-risk-strip"></div>
+
+        <!-- 4-Point Checklist -->
+        <div class="safety-checklist-box">
+          <h4 class="checklist-title">Mandatory Student Safety Checklist:</h4>
+          <div class="checklist-item">
+            <span class="check-icon">✓</span>
+            <div><strong>Never pay any fee:</strong> Legitimate companies NEVER demand money for offer letters, registration, training deposits, or laptops.</div>
+          </div>
+          <div class="checklist-item">
+            <span class="check-icon">✓</span>
+            <div><strong>Verify email domain:</strong> Ensure communication happens on official corporate emails (never trust @gmail.com or @fastmail.com claiming to be MNCs).</div>
+          </div>
+          <div class="checklist-item">
+            <span class="check-icon">✓</span>
+            <div><strong>Do not share credentials:</strong> Never share banking passwords, UPI PINs, or confidential government OTPs.</div>
+          </div>
+          <div class="checklist-item">
+            <span class="check-icon">✓</span>
+            <div><strong>Consult senior reviews:</strong> Check authentic senior experiences on Nextern before signing contracts.</div>
+          </div>
+        </div>
+
+        <!-- Add to Kanban Tracker option -->
+        <div class="safety-tracker-option">
+          <label class="tracker-check-label">
+            <input type="checkbox" id="check-interstitial-add-tracker" checked>
+            <span>Automatically add this listing to my Application Kanban Tracker</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeSafetyInterstitial()">Cancel</button>
+        <button class="btn-primary" id="btn-proceed-external" onclick="confirmProceedToApplication()">
+          <span>Proceed Safely to Official Site</span>
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" /></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- 2. HACKATHON TEAM CREATION / JOIN MODAL -->
+  <div class="modal-backdrop" id="modal-hackathon-team" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="hackathon-team-modal-title">Hackathon Team Registration</h3>
+        <button class="modal-close-btn" onclick="closeHackathonTeamModal()">✕</button>
+      </div>
+      <div class="modal-body" id="hackathon-team-modal-body">
+        <!-- Dynamically rendered Create or Join form -->
+      </div>
+    </div>
+  </div>
+
+
+  <!-- 3. TEAMMATE MATCHMAKING REQUEST MODAL -->
+  <div class="modal-backdrop" id="modal-teammate-post" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Post Teammate Search Request</h3>
+        <button class="modal-close-btn" onclick="closeTeammatePostModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <form onsubmit="handleTeammatePostSubmit(event)">
+          <div class="form-field">
+            <label class="form-label" for="tm-user-name">Your Full Name *</label>
+            <input type="text" id="tm-user-name" class="form-input" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="tm-user-email">Contact Email *</label>
+            <input type="email" id="tm-user-email" class="form-input" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="tm-skills-have">Skills You Have (Comma separated)</label>
+            <input type="text" id="tm-skills-have" class="form-input" placeholder="e.g. FastAPI, PyTorch, React" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="tm-skills-needed">Skills Needed in Teammates</label>
+            <input type="text" id="tm-skills-needed" class="form-input" placeholder="e.g. Figma, Flutter, Solidity" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="tm-pitch">Message / Project Pitch</label>
+            <textarea id="tm-pitch" class="form-textarea" rows="3" placeholder="Tell potential teammates about your project goal and commitment level..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1rem;">Publish Teammate Request</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- 4. SENIOR REVIEW MODAL -->
+  <div class="modal-backdrop" id="modal-review" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Submit Verified Senior Review</h3>
+        <button class="modal-close-btn" onclick="closeReviewModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <form onsubmit="handleReviewSubmit(event)">
+          <div class="form-row-2">
+            <div class="form-field">
+              <label class="form-label" for="rev-author-name">Your Name</label>
+              <input type="text" id="rev-author-name" class="form-input" placeholder="e.g. Arunachalam S." required>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="rev-author-email">College Email (for verification badge)</label>
+              <input type="email" id="rev-author-email" class="form-input" placeholder="e.g. arun@iitd.ac.in" required>
+            </div>
+          </div>
+          <div class="form-row-3">
+            <div class="form-field">
+              <label class="form-label" for="rev-college">College</label>
+              <input type="text" id="rev-college" class="form-input" placeholder="e.g. Capital Technical University" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="rev-branch">Branch</label>
+              <input type="text" id="rev-branch" class="form-input" placeholder="e.g. CSE" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="rev-batch">Batch</label>
+              <input type="text" id="rev-batch" class="form-input" placeholder="e.g. 2025" required>
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-field">
+              <label class="form-label" for="rev-rating">Rating (1-5)</label>
+              <select id="rev-rating" class="form-input" required>
+                <option value="5">5 - Excellent & Transparent</option>
+                <option value="4">4 - Good Learning</option>
+                <option value="3">3 - Average Experience</option>
+                <option value="2">2 - Delayed Stipend / Disorganized</option>
+                <option value="1">1 - Scam / Fake Deliverables</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="rev-ppo">PPO Converted?</label>
+              <select id="rev-ppo" class="form-input" required>
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="rev-outcome">Outcome Summary</label>
+            <input type="text" id="rev-outcome" class="form-input" placeholder="e.g. Completed 6 Months, Stipend Paid on 1st" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="rev-feedback">Detailed Feedback & Advice for Juniors</label>
+            <textarea id="rev-feedback" class="form-textarea" rows="4" placeholder="Detail the interview rounds, workload, mentor support, and stipend punctuality..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1rem;">Post Senior Review</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- 5. SCAM REPORT MODAL -->
+  <div class="modal-backdrop" id="modal-report" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Report Scam or Deceptive Listing</h3>
+        <button class="modal-close-btn" onclick="closeReportModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <form onsubmit="handleReportSubmit(event)">
+          <div class="form-field">
+            <label class="form-label" for="rep-reason">Scam Category *</label>
+            <select id="rep-reason" class="form-input" required>
+              <option value="Registration Fee Extortion">Demanded registration / application fee</option>
+              <option value="Pre-Joining Training Deposit">Required deposit before joining</option>
+              <option value="Laptop Courier Fee Scam">Asked for laptop dispatch / courier charges</option>
+              <option value="Work from Home Typing Scam">Work from home typing / captcha fraud</option>
+              <option value="Stolen Brand & Fake MNC Offer">Spoofed corporate identity (Fake InfiNet Systems, Apex Global, CloudScale)</option>
+              <option value="Bank PIN or OTP Request">Requested OTP, passwords, or bank PIN</option>
+              <option value="Certificate Extortion Trap">Refused certificate without additional payment</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="rep-details">Description of Incident *</label>
+            <textarea id="rep-details" class="form-textarea" rows="4" placeholder="Provide evidence: recruiter phone numbers, WhatsApp chat excerpts, payment links requested..." required></textarea>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="rep-email">Your Contact Email (Optional)</label>
+            <input type="email" id="rep-email" class="form-input" placeholder="For moderator follow-up">
+          </div>
+          <button type="submit" class="btn-primary text-danger" style="width: 100%; margin-top: 1rem;">Submit Fraud Report</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- 6. ORGANIZER APPEAL MODAL -->
+  <div class="modal-backdrop" id="modal-appeal" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Submit Organizer Verification Appeal</h3>
+        <button class="modal-close-btn" onclick="closeAppealModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <form onsubmit="handleAppealSubmit(event)">
+          <div class="form-field">
+            <label class="form-label" for="app-org-email">Official Corporate Email *</label>
+            <input type="email" id="app-org-email" class="form-input" placeholder="recruiter@corporate-domain.com" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="app-reason">Reason for Appeal & Verification Details *</label>
+            <textarea id="app-reason" class="form-textarea" rows="4" placeholder="Explain why the listing was mistakenly flagged and confirm no fees are charged to candidates..." required></textarea>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="app-proof">Proof Link (MCA / GST registration / Official careers page)</label>
+            <input type="url" id="app-proof" class="form-input" placeholder="https://company.com/verification-proof">
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1rem;">Submit Appeal to Moderators</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- 7. AUTH MODAL (Sign In / Register / Password Reset) -->
+  <div class="modal-backdrop" id="modal-auth" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" onclick="if (event.target === this) closeAuthModal()">
+    <div class="modal-card modal-auth-card">
+      <div class="modal-header auth-modal-header">
+        <h3 class="modal-title" id="auth-modal-title">Sign in to Nextern</h3>
+        <button type="button" class="modal-close-btn" onclick="closeAuthModal()" aria-label="Close sign in popup">&times;</button>
+      </div>
+      <div class="modal-body auth-modal-body">
+        <div id="auth-google-section">
+          <button type="button" class="auth-google-btn" id="btn-continue-google" onclick="continueWithGoogle()">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47a5.54 5.54 0 0 1-2.4 3.64v3.02h3.88c2.27-2.09 3.54-5.17 3.54-8.9z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.91l-3.88-3.02c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.96H1.27v3.12A12 12 0 0 0 12 24z"/>
+              <path fill="#FBBC05" d="M5.28 14.26A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.38-2.26V6.62H1.27A12 12 0 0 0 0 12c0 1.94.46 3.77 1.27 5.38l4.01-3.12z"/>
+              <path fill="#EA4335" d="M12 4.78c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.27 6.62l4.01 3.12C6.23 6.89 8.88 4.78 12 4.78z"/>
+            </svg>
+            <span id="auth-google-label">Continue with Google</span>
+          </button>
+          <div class="auth-or-divider" id="auth-or-divider"><span id="auth-or-text">or</span></div>
+        </div>
+
+        <form onsubmit="handleAuthSubmit(event)" id="form-auth" novalidate>
+          <div id="auth-verify-banner" class="auth-verify-banner" style="display: none;">
+            <p id="auth-verify-desc">We sent a verification token to <strong id="auth-verify-email-text"></strong>.</p>
+            <button type="button" class="auth-inline-link" id="btn-auth-resend-verify" onclick="resendVerificationEmail()">Resend email</button>
+          </div>
+
+          <div class="form-field" id="field-auth-name" style="display: none;">
+            <label class="form-label" for="auth-name" id="label-auth-name">Full name</label>
+            <input type="text" id="auth-name" class="form-input" placeholder="e.g. Rohan Mehta" autocomplete="name">
+          </div>
+          <div class="form-field" id="field-auth-email">
+            <label class="form-label" for="auth-email" id="label-auth-email">Email address</label>
+            <input type="email" id="auth-email" class="form-input" placeholder="e.g. student@college.edu" autocomplete="email">
+          </div>
+          <div class="form-field" id="field-auth-token" style="display: none;">
+            <label class="form-label" for="auth-token" id="label-auth-token">Verification token</label>
+            <input type="text" id="auth-token" class="form-input" placeholder="Paste token from email">
+          </div>
+          <div class="form-field" id="field-auth-password">
+            <label class="form-label" for="auth-password" id="label-auth-password">Password</label>
+            <div class="auth-password-wrap">
+              <input type="password" id="auth-password" class="form-input auth-password-input" placeholder="Minimum 8 characters" autocomplete="current-password">
+              <button type="button" class="auth-show-btn" id="btn-toggle-password" onclick="togglePasswordVisibility()">Show</button>
+            </div>
+            <div class="auth-forgot-row" id="row-auth-forgot">
+              <button type="button" class="auth-forgot-link" id="btn-auth-forgot-link" onclick="switchAuthMode('forgot')">Forgot password?</button>
+            </div>
+          </div>
+          <div class="form-field" id="field-auth-role" style="display: none;">
+            <label class="form-label" for="auth-role" id="label-auth-role">Account role</label>
+            <select id="auth-role" class="form-input">
+              <option value="student">Student</option>
+              <option value="recruiter">Recruiter</option>
+            </select>
+          </div>
+
+          <div id="auth-error-box" class="auth-error-box" role="alert" style="display: none;"></div>
+          <div id="auth-status-box" class="auth-status-box" role="status" style="display: none;"></div>
+
+          <button type="submit" class="auth-submit-btn" id="btn-auth-submit">Sign in</button>
+
+          <div class="auth-footer-switch" id="auth-footer-switch">
+            <span id="auth-switch-prefix">New to Nextern?</span>
+            <button type="button" class="auth-inline-link" id="btn-auth-switch-action" onclick="switchAuthMode('register')">Create an account</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- MOBILE BOTTOM TAB BAR (Home, Explore, Prep, Tracker, Profile) -->
+  <nav class="mobile-bottom-bar mobile-only" id="mobile-bottom-nav" aria-label="Bottom Navigation">
+    <a href="/" class="bottom-tab-btn active" id="btab-home" onclick="routeLink(event, '/')">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" /></svg>
+      <span>Home</span>
+    </a>
+    <a href="/internships" class="bottom-tab-btn" id="btab-explore" onclick="routeLink(event, '/internships')">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-.778.099-1.533.284-2.253" /></svg>
+      <span>Explore</span>
+    </a>
+    <a href="/prep" class="bottom-tab-btn" id="btab-prep" onclick="routeLink(event, '/prep')">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" /></svg>
+      <span>Prep</span>
+    </a>
+    <a href="/tracker" class="bottom-tab-btn" id="btab-tracker" onclick="routeLink(event, '/tracker')">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 4.5v15m6-15v15m-10.875 0h15.75c.621 0 1.125-.504 1.125-1.125V5.625c0-.621-.504-1.125-1.125-1.125H4.125C3.504 4.5 3 5.004 3 5.625v12.75c0 .621.504 1.125 1.125 1.125z" /></svg>
+      <span>Tracker</span>
+    </a>
+    <a href="/profile" class="bottom-tab-btn" id="btab-profile" onclick="routeLink(event, '/profile')">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg>
+      <span>Profile</span>
+    </a>
+  </nav>
+
+  <!-- TOAST NOTIFICATIONS BOX -->
+  <div class="toast-box" id="toast-box"></div>
+
+  <!-- RICH FOOTER WITH REAL LINKS -->
+    <!-- GLOBAL FOOTER (Matching reference layout rhythm) -->
+  <footer class="site-footer simple-footer" id="site-footer">
+    <div class="landing-container simple-footer-inner">
+      <div class="simple-footer-brand">
+        <a class="brand-wrap" href="/" onclick="routeLink(event, '/')">
+          <span class="brand-wordmark">nextern</span>
+        </a>
+        <span class="simple-footer-note" id="footer-tagline">Student internship verification</span>
+      </div>
+      <nav class="simple-footer-links" aria-label="Footer Navigation">
+        <a href="/internships" onclick="routeLink(event, '/internships', true)">Internships</a>
+        <a href="/check" onclick="routeLink(event, '/check', true)">Check a listing</a>
+        <a href="/about" onclick="routeLink(event, '/about')">About</a>
+        <a href="/contact" onclick="routeLink(event, '/contact')">Contact</a>
+        <a href="/help" onclick="routeLink(event, '/help')">Help</a>
+        <a href="/privacy" onclick="routeLink(event, '/privacy')">Privacy</a>
+        <a href="/terms" onclick="routeLink(event, '/terms')">Terms</a>
+        <a href="/scam-disclaimer" onclick="routeLink(event, '/scam-disclaimer')">Scam Disclaimer</a>
+      </nav>
+    </div>
+  </footer>
+  <!-- FLOATING "ASK NEER" BUTTON & MODAL FOR OTHER PAGES -->
+  <button type="button" class="ask-neer-fab" id="btn-ask-neer-floating" onclick="openNeerModal()" hidden>
+    Ask Neer
+  </button>
+  <div class="modal-backdrop" id="modal-ask-neer" style="display: none;" role="dialog" aria-modal="true" aria-label="Ask Detective Neer" onclick="if (event.target === this) closeNeerModal()">
+    <div class="modal-card neer-modal-card" onclick="event.stopPropagation()">
+      <div class="modal-header" style="padding: 12px 16px; border-bottom: 1px solid #E2E5EC;">
+        <h3 class="modal-title" style="font-size: 1rem;">Ask Detective Neer</h3>
+        <button type="button" class="modal-close-btn" onclick="closeNeerModal()" aria-label="Close chat">✕</button>
+      </div>
+      <div id="modal-ask-neer-slot">
+        <div class="neer-chat-box" id="neer-chat-box" aria-label="Ask Detective Neer">
+          <div class="neer-chat-messages" id="neer-chat-messages" aria-live="polite">
+            <div class="neer-msg neer-msg-bot">
+              Hi, I'm Neer. Paste an offer or message and I'll point out anything worth checking.
+            </div>
+          </div>
+          <div class="neer-chat-suggestions" id="neer-chat-suggestions">
+            <button type="button" class="neer-chip" onclick="sendNeerSuggestion(this.textContent)">Is a security deposit normal?</button>
+            <button type="button" class="neer-chip" onclick="sendNeerSuggestion(this.textContent)">Check a WhatsApp offer</button>
+            <button type="button" class="neer-chip" onclick="sendNeerSuggestion(this.textContent)">What should I ask the recruiter?</button>
+          </div>
+          <form class="neer-chat-form" id="neer-chat-form" onsubmit="submitNeerChat(event)">
+            <label for="neer-chat-input" class="sr-only">Message Detective Neer</label>
+            <input
+              type="text"
+              id="neer-chat-input"
+              class="neer-chat-input"
+              maxlength="1500"
+              placeholder="Paste an offer or ask a question..."
+              autocomplete="off"
+              required
+            />
+            <button type="submit" class="neer-send-btn" id="neer-send-btn">Send</button>
+          </form>
+          <div class="neer-chat-note">Do not share Aadhaar, bank details, or OTPs.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /#site-frame-card -->
+
+  <!-- SECTION 15: COOKIE CONSENT BAR & PREFERENCES MODAL -->
+  <aside class="cookie-consent-bar" id="cookie-consent-bar" style="display: none;" role="region" aria-label="Cookie Consent">
+    <div class="cookie-bar-inner">
+      <div class="cookie-bar-text">
+        <strong>Privacy First:</strong> Nextern uses essential cookies to save your opportunity filters, theme preferences, and verified session tokens. We never sell your personal information or track you across the web.
+      </div>
+      <div class="cookie-bar-actions">
+        <button type="button" class="btn-cookie-action btn-cookie-customise" onclick="openCookiePrefsModal()">Customise</button>
+        <button type="button" class="btn-cookie-action btn-cookie-reject" onclick="rejectAllCookies()">Reject All</button>
+        <button type="button" class="btn-cookie-action btn-cookie-accept" onclick="acceptAllCookies()">Accept All</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- COOKIE PREFERENCES MODAL -->
+  <div class="modal-backdrop" id="modal-cookie-prefs" style="display: none;" role="dialog" aria-modal="true" aria-label="Cookie Preferences">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Cookie Preferences</h3>
+        <button class="modal-close-btn" onclick="closeCookiePrefsModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="text-muted" style="font-size: 0.88rem; margin-bottom: 1.25rem;">
+          Control which local storage and cookie categories you allow. We do not use third-party advertising cookies.
+        </p>
+
+        <div class="cookie-pref-item">
+          <div>
+            <strong>Strictly Necessary</strong>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin: 2px 0 0;">Required for application navigation, authentication tokens, and saved opportunities.</p>
+          </div>
+          <input type="checkbox" checked disabled title="Always Active">
+        </div>
+
+        <div class="cookie-pref-item" style="margin-top: 1rem;">
+          <div>
+            <strong>Application Preferences</strong>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin: 2px 0 0;">Remembers dark mode preference, language selection, and Kanban board layout.</p>
+          </div>
+          <input type="checkbox" id="cookie-pref-settings" checked>
+        </div>
+
+        <div class="cookie-pref-item" style="margin-top: 1rem;">
+          <div>
+            <strong>Anonymous Performance Metrics</strong>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin: 2px 0 0;">Helps us monitor fraud scanner latency without tracking your identity.</p>
+          </div>
+          <input type="checkbox" id="cookie-pref-analytics" checked>
+        </div>
+
+        <button type="button" class="btn-primary" style="width: 100%; margin-top: 1.5rem;" onclick="saveCookiePreferences()">
+          Save Preferences
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOOL MODAL 1: BROWSER EXTENSION DEMO -->
+  <div class="modal-backdrop" id="modal-extension" style="display: none;" role="dialog" aria-modal="true" aria-label="Nextern Browser Extension">
+    <div class="modal-card modal-large-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Nextern Browser Extension Demo</h3>
+        <button class="modal-close-btn" onclick="closeExtensionModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem;">
+          The extension runs locally in your Chromium or Firefox browser. When viewing job portals, it scans domain age, WHOIS records, and upfront fee patterns in real-time.
+        </p>
+        <div style="background: #0f172a; border-radius: 12px; padding: 1.5rem; color: #fff; margin-bottom: 1rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 0.75rem; margin-bottom: 1rem;">
+            <span>Live Portal Inspector Simulator</span>
+            <span style="background: #10b981; color: #fff; font-size: 0.75rem; padding: 2px 8px; border-radius: 4px; font-weight: 700;">Extension Active</span>
+          </div>
+          <div style="display: flex; gap: 0.75rem; margin-bottom: 1rem;">
+            <input type="text" id="ext-sim-url" value="https://campuslink-jobs.org/internship/detail/fullstack-engineer" style="flex: 1; padding: 8px 12px; border-radius: 6px; border: 1px solid #475569; background: #1e293b; color: #fff; font-family: monospace; font-size: 0.85rem;">
+            <button type="button" class="btn-primary" style="padding: 8px 16px;" onclick="simulateExtensionScan()">Inspect URL</button>
+          </div>
+          <div id="ext-sim-output" style="background: #1e293b; padding: 1rem; border-radius: 8px; font-size: 0.85rem; border-left: 4px solid #10b981;">
+            <div style="color: #a7f3d0; font-weight: 700; margin-bottom: 4px;">✓ Domain Verified: campuslink-jobs.org</div>
+            <div style="color: #94a3b8;">Registration Age: 13+ years &bull; Valid MX &bull; Zero Upfront Fee Demands Detected</div>
+          </div>
+        </div>
+        <button type="button" class="btn-primary" style="width: 100%;" onclick="closeExtensionModal()">Close Demo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOOL MODAL 2: NEXTERN BOT DEMO -->
+  <div class="modal-backdrop" id="modal-bot" style="display: none;" role="dialog" aria-modal="true" aria-label="Nextern Bot Simulator">
+    <div class="modal-card modal-large-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Nextern Verification Bot (@nextern_verify_bot)</h3>
+        <button class="modal-close-btn" onclick="closeBotModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem;">
+          Forward any WhatsApp job message or Telegram offer to the bot. It runs instant heuristic checks across 20+ scam patterns and returns a breakdown in 10 seconds.
+        </p>
+        <div style="background: #0f172a; border-radius: 12px; padding: 1.5rem; color: #fff; margin-bottom: 1rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 0.75rem; margin-bottom: 1rem;">
+            <span>Telegram Bot Simulation</span>
+            <span style="color: #38bdf8; font-size: 0.8rem; font-weight: 600;">@nextern_verify_bot (Online)</span>
+          </div>
+          <div style="margin-bottom: 1rem;">
+            <div style="font-size: 0.8rem; color: #94a3b8; margin-bottom: 6px;">Test Sample Message:</div>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <button type="button" class="cmd-chip" onclick="simulateBotInput('wfh')">WFH Typing Scam (₹1,500 kit)</button>
+              <button type="button" class="cmd-chip" onclick="simulateBotInput('clean')">Clean Software Intern (₹35k)</button>
+            </div>
+          </div>
+          <div id="bot-chat-window" style="background: #1e293b; padding: 1rem; border-radius: 8px; font-size: 0.88rem; min-height: 120px; display: flex; flex-direction: column; gap: 0.75rem;">
+            <div style="background: #334155; padding: 8px 12px; border-radius: 8px 8px 8px 2px; align-self: flex-start; max-width: 85%;">
+              <span style="color: #94a3b8; font-size: 0.75rem; display: block;">Forwarded Message:</span>
+              "Urgent hiring for online typing job. Pay ₹1,500 for training kit to start immediately."
+            </div>
+            <div style="background: #991b1b; color: #fecdd3; padding: 10px 14px; border-radius: 8px 8px 2px 8px; align-self: flex-end; max-width: 85%;">
+              <strong>🚨 HIGH RISK SCAM (Score: 94/100)</strong><br>
+              <span style="font-size: 0.8rem;">✕ Upfront fee demand for "kit" detected.<br>✕ Anonymous contact with no corporate entity.<br>Advice: Do not pay. Block sender.</span>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="btn-primary" style="width: 100%;" onclick="closeBotModal()">Close Simulator</button>
+      </div>
+    </div>
+  </div>

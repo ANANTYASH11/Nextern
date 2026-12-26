@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" fill="none">
+  <rect width="720" height="460" fill="#0f172a"/>
+  <!-- Top App Header -->
+  <rect x="0" y="0" width="720" height="52" fill="#1e293b"/>
+  <rect x="20" y="16" width="20" height="20" rx="4" fill="#1d4ed8"/>
+  <path d="M25 31 V20 M25 20 L31 29 L37 21" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="48" y="32" fill="#ffffff" font-family="'Plus Jakarta Sans', sans-serif" font-size="16" font-weight="800">nextern</text>
+  
+  <rect x="160" y="12" width="280" height="28" rx="14" fill="#0f172a" stroke="#334155"/>
+  <text x="180" y="31" fill="#94a3b8" font-family="'Plus Jakarta Sans', sans-serif" font-size="12">Search 200+ verified listings...</text>
+  
+  <rect x="600" y="12" width="100" height="28" rx="14" fill="#1d4ed8"/>
+  <text x="618" y="30" fill="#ffffff" font-family="'Plus Jakarta Sans', sans-serif" font-size="11.5" font-weight="700">Check URL</text>
+
+  <!-- Filter Pills -->
+  <rect x="20" y="68" width="60" height="24" rx="12" fill="#1d4ed8"/>
+  <text x="36" y="84" fill="#ffffff" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700">All (200)</text>
+  <rect x="88" y="68" width="104" height="24" rx="12" fill="#1e293b"/>
+  <text x="100" y="84" fill="#94a3b8" font-family="'Plus Jakarta Sans', sans-serif" font-size="11">Internships (60)</text>
+  <rect x="200" y="68" width="84" height="24" rx="12" fill="#1e293b"/>
+  <text x="212" y="84" fill="#94a3b8" font-family="'Plus Jakarta Sans', sans-serif" font-size="11">Jobs (40)</text>
+  <rect x="292" y="68" width="108" height="24" rx="12" fill="#1e293b"/>
+  <text x="304" y="84" fill="#94a3b8" font-family="'Plus Jakarta Sans', sans-serif" font-size="11">Hackathons (30)</text>
+
+  <!-- Listing Card 1 -->
+  <rect x="20" y="108" width="680" height="152" rx="10" fill="#1e293b" stroke="#334155"/>
+  <rect x="40" y="126" width="44" height="44" rx="8" fill="#dbeafe"/>
+  <text x="48" y="153" fill="#1d4ed8" font-family="'Plus Jakarta Sans', sans-serif" font-size="18" font-weight="800">QB</text>
+  <text x="96" y="144" fill="#ffffff" font-family="'Plus Jakarta Sans', sans-serif" font-size="16" font-weight="700">QuickBite &bull; SDE Backend Intern</text>
+  <text x="96" y="164" fill="#94a3b8" font-family="'Plus Jakarta Sans', sans-serif" font-size="12">Bengaluru &bull; Remote Friendly &bull; 6 Months &bull; Python / Go / Redis</text>
+  
+  <rect x="96" y="180" width="112" height="22" rx="6" fill="#0f172a"/>
+  <text x="106" y="195" fill="#38bdf8" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">₹40,000 / month</text>
+  <rect x="216" y="180" width="120" height="22" rx="6" fill="#064e3b"/>
+  <text x="226" y="195" fill="#34d399" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700">✓ PPO Available</text>
+  
+  <!-- Risk Score Badge -->
+  <rect x="548" y="126" width="132" height="34" rx="17" fill="#064e3b" stroke="#059669"/>
+  <circle cx="566" cy="143" r="8" fill="#10b981"/>
+  <path d="M563 143 L565 145 L570 140" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="580" y="148" fill="#a7f3d0" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700">Score: 98 (Clean)</text>
+
+  <!-- Listing Card 2 -->
+  <rect x="20" y="274" width="680" height="152" rx="10" fill="#1e293b" stroke="#334155"/>
+  <rect x="40" y="292" width="44" height="44" rx="8" fill="#ede9fe"/>
+  <text x="48" y="319" fill="#7c3aed" font-family="'Plus Jakarta Sans', sans-serif" font-size="18" font-weight="800">PS</text>
+  <text x="96" y="310" fill="#ffffff" font-family="'Plus Jakarta Sans', sans-serif" font-size="16" font-weight="700">PaySphere &bull; Full Stack Platform Intern</text>
+  <text x="96" y="330" fill="#94a3b8" font-family="'Plus Jakarta Sans', sans-serif" font-size="12">Bengaluru &bull; React / Node.js &bull; Verified Alumni Reviews</text>
+  <rect x="96" y="346" width="112" height="22" rx="6" fill="#0f172a"/>
+  <text x="106" y="361" fill="#38bdf8" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">₹35,000 / month</text>
+  
+  <rect x="548" y="292" width="132" height="34" rx="17" fill="#064e3b" stroke="#059669"/>
+  <circle cx="566" cy="309" r="8" fill="#10b981"/>
+  <path d="M563 309 L565 311 L570 306" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="580" y="314" fill="#a7f3d0" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700">Score: 95 (Clean)</text>
+</svg>

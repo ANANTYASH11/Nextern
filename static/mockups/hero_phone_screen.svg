@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 480" fill="none">
+  <rect width="280" height="480" rx="36" fill="#ffffff" stroke="#0f172a" stroke-width="6"/>
+  <!-- Notch -->
+  <rect x="90" y="8" width="100" height="18" rx="9" fill="#0f172a"/>
+  <circle cx="160" cy="17" r="4" fill="#1e293b"/>
+  
+  <!-- Status Bar -->
+  <text x="24" y="22" fill="#0f172a" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="700">9:41</text>
+  <text x="220" y="22" fill="#0f172a" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="700">5G  100%</text>
+
+  <!-- App Header -->
+  <rect x="16" y="38" width="248" height="36" rx="8" fill="#eff6ff"/>
+  <text x="28" y="61" fill="#1d4ed8" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="800">NEXTERN SCAM CHECK</text>
+  
+  <!-- URL Scan Input -->
+  <rect x="16" y="84" width="248" height="42" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="26" y="102" fill="#94a3b8" font-family="'Plus Jakarta Sans', sans-serif" font-size="9.5">Pasted Telegram Link</text>
+  <text x="26" y="118" fill="#0f172a" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600">t.me/typing_jobs_wfh_...</text>
+
+  <!-- Risk Gauge Card -->
+  <rect x="16" y="136" width="248" height="196" rx="12" fill="#fff1f2" stroke="#fecdd3" stroke-width="1.5"/>
+  <circle cx="140" cy="192" r="38" fill="#fee2e2" stroke="#f43f5e" stroke-width="4" stroke-dasharray="210 30"/>
+  <text x="126" y="196" fill="#be123c" font-family="'JetBrains Mono', monospace" font-size="22" font-weight="800">96</text>
+  <text x="122" y="210" fill="#9f1239" font-family="'Plus Jakarta Sans', sans-serif" font-size="9">RISK SCORE</text>
+  
+  <text x="140" y="254" text-anchor="middle" fill="#881337" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="800">HIGH RISK SCAM</text>
+  <text x="140" y="272" text-anchor="middle" fill="#9f1239" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5">₹2,500 Upfront Fee Demanded</text>
+
+  <rect x="28" y="286" width="224" height="34" rx="6" fill="#be123c"/>
+  <text x="140" y="307" text-anchor="middle" fill="#ffffff" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700">DO NOT PROCEED &bull; BLOCKED</text>
+
+  <!-- Trust Details -->
+  <rect x="16" y="342" width="248" height="116" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="26" y="362" fill="#0f172a" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700">Analysis Breakdown</text>
+  <text x="26" y="382" fill="#dc2626" font-family="'Plus Jakarta Sans', sans-serif" font-size="10">✕ Security deposit demand: +65 pts</text>
+  <text x="26" y="400" fill="#dc2626" font-family="'Plus Jakarta Sans', sans-serif" font-size="10">✕ Anonymous Telegram contact: +20 pts</text>
+  <text x="26" y="418" fill="#dc2626" font-family="'Plus Jakarta Sans', sans-serif" font-size="10">✕ Salary 5x above market typing: +15 pts</text>
+  <text x="26" y="442" fill="#15803d" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="600">Saved by Nextern verification engine</text>
+</svg>

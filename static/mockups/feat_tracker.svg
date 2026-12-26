@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" fill="none">
+  <rect width="400" height="240" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <!-- Column 1: Saved -->
+  <rect x="16" y="16" width="112" height="208" rx="8" fill="#f1f5f9"/>
+  <text x="26" y="34" fill="#475569" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700">SAVED (4)</text>
+  <rect x="22" y="44" width="100" height="68" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="30" y="62" fill="#0f172a" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700">PaySphere</text>
+  <text x="30" y="76" fill="#64748b" font-family="'Plus Jakarta Sans', sans-serif" font-size="9.5">Backend Intern</text>
+  <rect x="30" y="86" width="56" height="16" rx="4" fill="#dcfce7"/>
+  <text x="34" y="98" fill="#15803d" font-family="'Plus Jakarta Sans', sans-serif" font-size="8.5" font-weight="700">Score: 98</text>
+
+  <!-- Column 2: Applied -->
+  <rect x="144" y="16" width="112" height="208" rx="8" fill="#eff6ff"/>
+  <text x="154" y="34" fill="#1d4ed8" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700">APPLIED (7)</text>
+  <rect x="150" y="44" width="100" height="68" rx="6" fill="#ffffff" stroke="#bfdbfe"/>
+  <text x="158" y="62" fill="#0f172a" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700">APIForge</text>
+  <text x="158" y="76" fill="#64748b" font-family="'Plus Jakarta Sans', sans-serif" font-size="9.5">API Platform</text>
+  <rect x="158" y="86" width="56" height="16" rx="4" fill="#dcfce7"/>
+  <text x="162" y="98" fill="#15803d" font-family="'Plus Jakarta Sans', sans-serif" font-size="8.5" font-weight="700">Score: 95</text>
+
+  <!-- Column 3: Offers -->
+  <rect x="272" y="16" width="112" height="208" rx="8" fill="#ecfdf5"/>
+  <text x="282" y="34" fill="#047857" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700">OFFER (2)</text>
+  <rect x="278" y="44" width="100" height="74" rx="6" fill="#ffffff" stroke="#86efac"/>
+  <text x="286" y="62" fill="#0f172a" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700">QuickBite</text>
+  <text x="286" y="76" fill="#64748b" font-family="'Plus Jakarta Sans', sans-serif" font-size="9.5">SDE Intern</text>
+  <text x="286" y="92" fill="#047857" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">₹40,000/mo</text>
+  <rect x="286" y="98" width="82" height="14" rx="3" fill="#d1fae5"/>
+  <text x="290" y="108" fill="#065f46" font-family="'Plus Jakarta Sans', sans-serif" font-size="7.5" font-weight="700">OFFER VERIFIED</text>
+</svg>

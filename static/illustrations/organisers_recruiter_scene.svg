@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 380" fill="none" role="img" aria-label="Recruiter at laptop receiving the Nextern Verified Organization badge">
+  <defs>
+    <filter id="org-shadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#12183A" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <!-- Lavender blob -->
+  <path d="M 70,190 C 50,90 140,40 250,40 C 370,40 480,90 490,200 C 500,300 420,360 300,360 C 180,360 90,300 70,190 Z" fill="#E4E1FA" />
+  <circle cx="490" cy="110" r="10" fill="#D9D5F7" />
+
+  <!-- Desk and Recruiter -->
+  <g transform="translate(60, 70)">
+    <!-- Shadow -->
+    <ellipse cx="200" cy="275" rx="140" ry="14" fill="#12183A" opacity="0.08" />
+    <!-- Desk -->
+    <rect x="40" y="195" width="310" height="14" rx="7" fill="#FFFFFF" stroke="#D9D5F7" stroke-width="2" />
+    <rect x="60" y="209" width="10" height="65" rx="5" fill="#D9D5F7" />
+    <rect x="320" y="209" width="10" height="65" rx="5" fill="#D9D5F7" />
+
+    <!-- Recruiter Sitting (wearing purple sweater) -->
+    <path d="M 125,185 L 115,265 L 135,265 L 145,185 Z" fill="#12183A" />
+    <!-- Torso -->
+    <path d="M 110,120 C 100,95 160,90 170,120 L 160,200 C 145,205 125,205 115,200 Z" fill="#6E64C8" />
+    <!-- Arm typing -->
+    <path d="M 155,130 C 175,150 195,170 215,180 L 195,190 C 175,180 155,160 145,145 Z" fill="#5A50B5" />
+    <circle cx="218" cy="182" r="6" fill="#E0A97E" />
+    <!-- Head -->
+    <rect x="132" y="85" width="12" height="14" fill="#E0A97E" />
+    <ellipse cx="138" cy="70" rx="16" ry="18" fill="#E0A97E" />
+    <path d="M 124,68 C 124,50 142,48 152,52 C 158,60 156,70 152,76 C 144,70 136,68 128,70 Z" fill="#12183A" />
+    <ellipse cx="146" cy="68" rx="1.8" ry="2.2" fill="#12183A" />
+    <path d="M 144,77 C 148,81 154,80 156,76" stroke="#12183A" stroke-width="1.8" stroke-linecap="round" fill="none" />
+
+    <!-- Modern Laptop -->
+    <polygon points="190,195 270,195 285,160 175,160" fill="#12183A" />
+    <rect x="180" y="90" width="100" height="70" rx="6" fill="#12183A" />
+    <rect x="185" y="95" width="90" height="60" rx="4" fill="#FFFFFF" />
+    <!-- Laptop screen showing Verified badge -->
+    <rect x="195" y="105" width="70" height="12" rx="4" fill="#ECFDF5" />
+    <text x="202" y="114" fill="#065F46" font-family="'Montserrat', sans-serif" font-size="7" font-weight="700">✓ VERIFIED PARTNER</text>
+    <rect x="195" y="125" width="60" height="4" rx="2" fill="#D9D5F7" />
+    <rect x="195" y="133" width="45" height="4" rx="2" fill="#ECEAFB" />
+  </g>
+
+  <!-- Big Floating Verified Badge Award (Top Right) -->
+  <g transform="translate(340, 40)" filter="url(#org-shadow)">
+    <rect width="165" height="78" rx="16" fill="#FFFFFF" stroke="#6E64C8" stroke-width="2" />
+    <!-- Purple Badge Seal -->
+    <circle cx="36" cy="39" r="22" fill="#6E64C8" />
+    <circle cx="36" cy="39" r="18" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="3 2" fill="none" />
+    <path d="M 28,39 L 34,45 L 45,33" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <!-- Text -->
+    <text x="68" y="32" fill="#12183A" font-family="'Montserrat', sans-serif" font-size="11.5" font-weight="800">Verified Badge</text>
+    <text x="68" y="46" fill="#059669" font-family="'Montserrat', sans-serif" font-size="9" font-weight="700">Official Employer</text>
+    <text x="68" y="58" fill="#6E64C8" font-family="'Montserrat', sans-serif" font-size="8">Reach 50,000+ students</text>
+  </g>
+</svg>

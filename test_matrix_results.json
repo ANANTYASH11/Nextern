@@ -1,0 +1,273 @@
+{
+  "matrix": [
+    {
+      "journey": "Home Page",
+      "description": "Renders hero section with fraud verification headline",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "Home Page",
+      "description": "Category tiles rendered with live counts (12 tiles)",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "Navbar",
+      "description": "Sticky compact navbar rendered without hero overlap",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "Theme Toggle",
+      "description": "Toggles cleanly to Dark Mode",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "Language Toggle",
+      "description": "Switches platform language to Hindi",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "Browse /internships",
+      "description": "History API loads Internships with active cards (20 items)",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "Browse /jobs",
+      "description": "History API loads Jobs with active cards (20 items)",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "Browse /hackathons",
+      "description": "History API loads Hackathons with active cards (20 items)",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "Browse /competitions",
+      "description": "History API loads Competitions with active cards (20 items)",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "Browse /scholarships",
+      "description": "History API loads Scholarships with active cards (15 items)",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "Browse /workshops",
+      "description": "History API loads Workshops with active cards (15 items)",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "Browse /mentorships",
+      "description": "History API loads Mentorships with active cards (10 items)",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "Browse /courses",
+      "description": "History API loads Courses with active cards (10 items)",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "History API",
+      "description": "Browser back and forward navigation updates view without full reload",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "Filters",
+      "description": "Filtering by Remote mode updates list (18 remote jobs)",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "Sorting",
+      "description": "Sorting by Highest Compensation triggers dynamic re-order",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "Detail Page",
+      "description": "Navigates to dedicated detail view with clean History API URL",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "Detail Page Tabs",
+      "description": "Renders detail tabs (7 tabs: Overview, Eligibility, Timeline, Reviews, Q&A, Risk)",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "Detail Tabs Interaction",
+      "description": "Clicking Senior Reviews reveals verified feedback pane",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "Risk Report Tab",
+      "description": "Displays institutional fraud breakdown and factor pills",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "Live Countdown",
+      "description": "Registration countdown timer is active (24d 1h 7m 41s)",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "Safety Modal",
+      "description": "Triggers 4-point safety interstitial checklist (4 rules)",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "Report Modal",
+      "description": "Opens scam report submission modal",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "File Report",
+      "description": "Submits scam report with audit reasons and evidence",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "Saved Listings",
+      "description": "Bookmarked opportunity appears in /saved list (1 saved)",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "Compare Page",
+      "description": "Renders side-by-side comparison interface for up to 3 listings",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "Hackathon Extra Tab",
+      "description": "Reveals Hackathon Teams & Teammates pane",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "Hackathon Team Modal",
+      "description": "Opens team creation modal",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "Hackathon Team Registration",
+      "description": "Registers team and generates team invite code",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "Teammate Matchmaker",
+      "description": "Opens teammate recruitment posting modal",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "Post Opportunity",
+      "description": "Organizer post form triggers fraud evaluation and publishes listing",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "Scam Scanner",
+      "description": "Detects upfront deposit and WhatsApp recruitment red flags",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "Prep Hub",
+      "description": "Loads vetted technical question bank (34 questions rendered)",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "Mock Interview",
+      "description": "Switches to interactive mock interview simulator",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "Kanban Tracker",
+      "description": "Renders Kanban lifecycle columns (5 columns: Saved, Applied, Interview, Offer, Rejected)",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "Companies Directory",
+      "description": "Renders organizers with verified institutional trust scores (30 companies)",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "Company Profile",
+      "description": "Renders company trust profile with red-flag history and active opportunities",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "Moderation Queue",
+      "description": "Displays moderation queue with Scam Reports, Organizer Appeals & Audit Logs",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "Mobile Bottom Bar",
+      "description": "Fixed bottom navigation tab bar rendered with touch targets",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "Mobile Hamburger",
+      "description": "Hamburger menu toggle rendered for mobile header",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "Mobile Navigation Drawer",
+      "description": "Opens full slide-out navigation drawer with all opportunity links",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "Mobile Filter Button",
+      "description": "Sticky floating filter button visible on mobile listing view",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "Mobile Detail View",
+      "description": "Renders opportunity details cleanly with responsive sticky apply CTA",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "journey": "Mobile Dark Mode",
+      "description": "Seamless dark mode rendering on 360px viewport",
+      "status": "PASS",
+      "notes": ""
+    }
+  ],
+  "total": 44,
+  "passed": 44,
+  "failed": 0,
+  "console_errors": [],
+  "network_errors": []
+}

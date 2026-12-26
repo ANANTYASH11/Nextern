@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 380" fill="none" role="img" aria-label="Student celebrating landing a verified offer with the Nextern check seal">
+  <defs>
+    <filter id="cta-shadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#12183A" flood-opacity="0.10" />
+    </filter>
+  </defs>
+
+  <path d="M 70,180 C 40,80 150,30 270,35 C 390,40 490,95 500,205 C 510,315 410,365 290,365 C 170,365 100,305 70,180 Z" fill="#E4E1FA" />
+  <!-- Confetti Elements -->
+  <rect x="90" y="60" width="8" height="16" rx="3" fill="#6E64C8" transform="rotate(25 90 60)" />
+  <rect x="420" y="55" width="8" height="16" rx="3" fill="#F59E0B" transform="rotate(-30 420 55)" />
+  <circle cx="120" cy="110" r="5" fill="#10B981" />
+  <circle cx="440" cy="110" r="6" fill="#6E64C8" />
+  <rect x="480" y="160" width="10" height="10" rx="3" fill="#9B97EA" />
+
+  <!-- Celebrating Student (Center) -->
+  <g transform="translate(190, 80)">
+    <!-- Shadow -->
+    <ellipse cx="80" cy="265" rx="60" ry="12" fill="#12183A" opacity="0.08" />
+    <!-- Legs in lively stance -->
+    <path d="M 60,195 L 45,260 L 65,260 L 75,195 Z" fill="#12183A" />
+    <path d="M 85,195 L 95,260 L 115,260 L 100,195 Z" fill="#182046" />
+    <!-- Shoes -->
+    <path d="M 35,258 C 45,252 65,255 67,265 L 35,265 Z" fill="#6E64C8" />
+    <path d="M 95,258 C 105,252 125,255 127,265 L 95,265 Z" fill="#6E64C8" />
+
+    <!-- Torso (Navy and Purple sweatshirt) -->
+    <path d="M 55,115 C 50,90 110,85 115,115 L 105,200 C 90,205 70,205 60,200 Z" fill="#12183A" />
+    <!-- Arms raised in victory -->
+    <!-- Left Arm raised holding offer letter -->
+    <path d="M 58,125 C 40,95 25,65 15,45 L 30,38 C 40,55 55,85 68,115 Z" fill="#182046" />
+    <circle cx="18" cy="40" r="7" fill="#E0A97E" />
+    <!-- Offer Letter in Hand -->
+    <rect x="-8" y="5" width="38" height="48" rx="4" fill="#FFFFFF" stroke="#6E64C8" stroke-width="1.5" transform="rotate(-15 -8 5)" />
+    <rect x="-2" y="16" width="24" height="4" rx="2" fill="#10B981" transform="rotate(-15 -8 5)" />
+
+    <!-- Right Arm raised celebrating -->
+    <path d="M 110,125 C 130,95 145,65 155,45 L 140,38 C 130,55 115,85 100,115 Z" fill="#182046" />
+    <circle cx="152" cy="40" r="7" fill="#E0A97E" />
+
+    <!-- Head & Joyful Smile -->
+    <rect x="75" y="80" width="12" height="15" fill="#E0A97E" />
+    <ellipse cx="81" cy="65" rx="16" ry="18" fill="#E0A97E" />
+    <path d="M 67,62 C 67,45 83,40 95,44 C 99,52 97,62 95,68 C 87,62 79,60 71,62 Z" fill="#6E64C8" />
+    <!-- Closed happy eyes (arcs) -->
+    <path d="M 74,65 Q 77,61 80,65" stroke="#12183A" stroke-width="1.8" stroke-linecap="round" fill="none" />
+    <path d="M 84,65 Q 87,61 90,65" stroke="#12183A" stroke-width="1.8" stroke-linecap="round" fill="none" />
+    <!-- Big joyful open smile -->
+    <path d="M 75,72 Q 82,82 89,72 Z" fill="#12183A" />
+  </g>
+
+  <!-- Big Official N-Check Seal (Right) -->
+  <g transform="translate(350, 190)" filter="url(#cta-shadow)">
+    <circle cx="45" cy="45" r="42" fill="#6E64C8" />
+    <circle cx="45" cy="45" r="36" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="4 3" fill="none" />
+    <path d="M 32,45 L 42,55 L 58,35" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <text x="21" y="98" fill="#12183A" font-family="'Montserrat', sans-serif" font-size="9" font-weight="700">NEXTERN VERIFIED</text>
+  </g>
+</svg>

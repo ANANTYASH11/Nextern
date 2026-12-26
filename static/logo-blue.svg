@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 36" fill="none" width="160" height="36">
+  <!-- Nextern Brand-Blue Mark (N ending in check mark) -->
+  <g transform="translate(4, 4)">
+    <path d="M6 22V6" stroke="#1d4ed8" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M22 6V17" stroke="#1d4ed8" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M6 6L18 21.5L25.5 11" stroke="#1d4ed8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Nextern Wordmark (Lowercase 'nextern') -->
+  <text x="38" y="24" fill="#0f172a" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="800" letter-spacing="-0.035em">nextern</text>
+</svg>

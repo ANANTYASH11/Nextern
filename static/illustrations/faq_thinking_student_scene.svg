@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 380" fill="none" role="img" aria-label="Student thinking with question mark clouds and verification answers">
+  <defs>
+    <filter id="faq-shadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#12183A" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <path d="M 80,180 C 50,80 150,40 270,40 C 390,40 480,90 490,200 C 500,310 410,360 290,360 C 170,360 100,300 80,180 Z" fill="#E4E1FA" />
+
+  <!-- Character Thinking (Center) -->
+  <g transform="translate(200, 100)">
+    <!-- Shadow -->
+    <ellipse cx="65" cy="245" rx="55" ry="11" fill="#12183A" opacity="0.08" />
+    <!-- Legs -->
+    <rect x="45" y="195" width="18" height="50" rx="6" fill="#12183A" />
+    <rect x="69" y="195" width="18" height="50" rx="6" fill="#182046" />
+    <!-- Torso (Purple Hoodie #6E64C8) -->
+    <path d="M 40,115 C 35,90 95,85 100,115 L 90,200 C 75,205 55,205 45,200 Z" fill="#6E64C8" />
+    <!-- Arm with hand on chin in thoughtful pose -->
+    <path d="M 45,125 C 30,140 30,165 45,175 L 55,165 Z" fill="#5A50B5" />
+    <circle cx="48" cy="85" r="7" fill="#E0A97E" />
+    <!-- Head -->
+    <rect x="58" y="75" width="12" height="15" fill="#E0A97E" />
+    <ellipse cx="64" cy="60" rx="16" ry="18" fill="#E0A97E" />
+    <path d="M 50,57 C 50,40 66,35 78,39 C 82,47 80,57 78,63 C 70,57 62,55 54,57 Z" fill="#12183A" />
+    <ellipse cx="60" cy="58" rx="1.8" ry="2.2" fill="#12183A" />
+    <path d="M 60,67 C 64,65 68,66 72,69" stroke="#12183A" stroke-width="1.8" stroke-linecap="round" fill="none" />
+  </g>
+
+  <!-- Question Cloud 1 (Left) -->
+  <g transform="translate(30, 40)" filter="url(#faq-shadow)">
+    <rect width="165" height="65" rx="18" fill="#FFFFFF" stroke="#E4E0F6" stroke-width="1.5" />
+    <circle cx="28" cy="32" r="14" fill="#6E64C8" />
+    <text x="24" y="38" fill="#FFFFFF" font-family="'Montserrat', sans-serif" font-size="16" font-weight="800">?</text>
+    <text x="50" y="26" fill="#12183A" font-family="'Montserrat', sans-serif" font-size="9.5" font-weight="700">Is Nextern really free?</text>
+    <text x="50" y="39" fill="#059669" font-family="'Montserrat', sans-serif" font-size="8.5" font-weight="600">Yes, 100% free forever</text>
+    <text x="50" y="50" fill="#6E64C8" font-family="'Montserrat', sans-serif" font-size="8">No hidden student charges</text>
+  </g>
+
+  <!-- Question Cloud 2 (Right) -->
+  <g transform="translate(340, 50)" filter="url(#faq-shadow)">
+    <rect width="170" height="65" rx="18" fill="#FFFFFF" stroke="#E4E0F6" stroke-width="1.5" />
+    <circle cx="28" cy="32" r="14" fill="#12183A" />
+    <text x="24" y="38" fill="#FFFFFF" font-family="'Montserrat', sans-serif" font-size="16" font-weight="800">?</text>
+    <text x="50" y="26" fill="#12183A" font-family="'Montserrat', sans-serif" font-size="9.5" font-weight="700">How do you verify?</text>
+    <text x="50" y="39" fill="#6E64C8" font-family="'Montserrat', sans-serif" font-size="8.5" font-weight="600">20+ heuristic scans</text>
+    <text x="50" y="50" fill="#3A4166" font-family="'Montserrat', sans-serif" font-size="8">Domain DNS + senior proof</text>
+  </g>
+
+  <!-- Question Cloud 3 (Bottom Left) -->
+  <g transform="translate(45, 230)" filter="url(#faq-shadow)">
+    <rect width="150" height="55" rx="16" fill="#FFFFFF" stroke="#E4E0F6" stroke-width="1.5" />
+    <circle cx="25" cy="27" r="12" fill="#10B981" />
+    <text x="21" y="32" fill="#FFFFFF" font-family="'Montserrat', sans-serif" font-size="12" font-weight="800">✓</text>
+    <text x="44" y="25" fill="#12183A" font-family="'Montserrat', sans-serif" font-size="9.5" font-weight="700">Zero Fee Guarantee</text>
+    <text x="44" y="38" fill="#6E64C8" font-family="'Montserrat', sans-serif" font-size="8">Strict rule: No deposits</text>
+  </g>
+</svg>
